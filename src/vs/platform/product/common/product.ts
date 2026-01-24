@@ -78,6 +78,10 @@ else {
 					default: {
 						id: 'alia',
 						name: 'Alia',
+					},
+					enterprise: {
+						id: 'alia-enterprise',
+						name: 'Alia Enterprise',
 					}
 				},
 				providerScopes: []
