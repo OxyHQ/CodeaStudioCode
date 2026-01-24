@@ -85,7 +85,7 @@ To start working with Codea Studio Code, follow these steps:
 1. In your local VS Code client, open a terminal (<kbd>Ctrl/Cmd</kbd> + <kbd>Shift</kbd> + <kbd>\`</kbd>) and type the following commands:
 
    ```bash
-   yarn
+   npm install
    bash scripts/code.sh
    ```
 

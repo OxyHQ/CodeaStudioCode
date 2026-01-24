@@ -19,7 +19,6 @@ Download Codea Studio Code from the [releases page](https://github.com/OxyHQ/Cod
 
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/) (v18 or later)
-- [Yarn](https://yarnpkg.com/) (v1.x)
 - Python 3
 
 ### Build Steps
@@ -30,13 +29,13 @@ git clone https://github.com/OxyHQ/CodeaStudioCode.git
 cd CodeaStudioCode
 
 # Install dependencies
-yarn
+npm install
 
 # Build
-yarn compile
+npm run compile
 
 # Run
-yarn watch
+npm run watch
 ```
 
 For detailed build instructions, see the [VS Code wiki](https://github.com/microsoft/vscode/wiki/How-to-Contribute).
