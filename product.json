@@ -1,39 +1,55 @@
 {
-	"nameShort": "Code - OSS",
-	"nameLong": "Code - OSS",
-	"applicationName": "code-oss",
-	"dataFolderName": ".vscode-oss",
-	"win32MutexName": "vscodeoss",
+	"nameShort": "Codea Studio",
+	"nameLong": "Codea Studio Code",
+	"applicationName": "codea-studio",
+	"dataFolderName": ".codea-studio",
+	"win32MutexName": "codeastudio",
 	"licenseName": "MIT",
 	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
 	"serverLicenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
 	"serverGreeting": [],
 	"serverLicense": [],
 	"serverLicensePrompt": "",
-	"serverApplicationName": "code-server-oss",
-	"serverDataFolderName": ".vscode-server-oss",
-	"tunnelApplicationName": "code-tunnel-oss",
-	"win32DirName": "Microsoft Code OSS",
-	"win32NameVersion": "Microsoft Code OSS",
-	"win32RegValueName": "CodeOSS",
+	"serverApplicationName": "codea-studio-server",
+	"serverDataFolderName": ".codea-studio-server",
+	"tunnelApplicationName": "codea-studio-tunnel",
+	"win32DirName": "Codea Studio Code",
+	"win32NameVersion": "Codea Studio Code",
+	"win32RegValueName": "CodeaStudio",
 	"win32x64AppId": "{{D77B7E06-80BA-4137-BCF4-654B95CCEBC5}",
 	"win32arm64AppId": "{{D1ACE434-89C5-48D1-88D3-E2991DF85475}",
 	"win32x64UserAppId": "{{CC6B787D-37A0-49E8-AE24-8559A032BE0C}",
 	"win32arm64UserAppId": "{{3AEBF0C8-F733-4AD4-BADE-FDB816D53D7B}",
-	"win32AppUserModelId": "Microsoft.CodeOSS",
-	"win32ShellNameShort": "C&ode - OSS",
-	"win32TunnelServiceMutex": "vscodeoss-tunnelservice",
-	"win32TunnelMutex": "vscodeoss-tunnel",
-	"darwinBundleIdentifier": "com.visualstudio.code.oss",
+	"win32AppUserModelId": "CodeaStudio.Code",
+	"win32ShellNameShort": "Codea St&udio",
+	"win32TunnelServiceMutex": "codeastudio-tunnelservice",
+	"win32TunnelMutex": "codeastudio-tunnel",
+	"darwinBundleIdentifier": "com.codeastudio.code",
 	"darwinProfileUUID": "47827DD9-4734-49A0-AF80-7E19B11495CC",
 	"darwinProfilePayloadUUID": "CF808BE7-53F3-46C6-A7E2-7EDB98A5E959",
-	"linuxIconName": "code-oss",
+	"linuxIconName": "codea-studio",
 	"licenseFileName": "LICENSE.txt",
 	"reportIssueUrl": "https://github.com/microsoft/vscode/issues/new",
 	"nodejsRepository": "https://nodejs.org",
-	"urlProtocol": "code-oss",
+	"urlProtocol": "codea-studio",
 	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
 	"builtInExtensions": [
+		{
+			"name": "Oxy.alia-codea",
+			"version": "1.0.0",
+			"sha256": "97ee0179a68043d7ec150de5a8d8dd556d8b646001959090d733c25508865111",
+			"repo": "https://github.com/OxyHQ/codea-ai-extension",
+			"metadata": {
+				"id": "oxy.alia-codea",
+				"publisherId": {
+					"publisherId": "oxy",
+					"publisherName": "Oxy",
+					"displayName": "Oxy",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Oxy"
+			}
+		},
 		{
 			"name": "ms-vscode.js-debug-companion",
 			"version": "1.1.3",
@@ -84,74 +100,45 @@
 		}
 	],
 	"defaultChatAgent": {
-		"extensionId": "GitHub.copilot",
-		"chatExtensionId": "GitHub.copilot-chat",
-		"chatExtensionOutputId": "GitHub.copilot-chat.GitHub Copilot Chat.log",
-		"documentationUrl": "https://aka.ms/github-copilot-overview",
-		"termsStatementUrl": "https://aka.ms/github-copilot-terms-statement",
-		"privacyStatementUrl": "https://aka.ms/github-copilot-privacy-statement",
-		"skusDocumentationUrl": "https://aka.ms/github-copilot-plans",
-		"publicCodeMatchesUrl": "https://aka.ms/github-copilot-match-public-code",
-		"manageSettingsUrl": "https://aka.ms/github-copilot-settings",
-		"managePlanUrl": "https://aka.ms/github-copilot-manage-plan",
-		"manageOverageUrl": "https://aka.ms/github-copilot-manage-overage",
-		"upgradePlanUrl": "https://aka.ms/github-copilot-upgrade-plan",
-		"signUpUrl": "https://aka.ms/github-sign-up",
+		"extensionId": "Oxy.alia-codea",
+		"chatExtensionId": "Oxy.alia-codea",
+		"chatExtensionOutputId": "Oxy.alia-codea.Codea AI Chat.log",
+		"documentationUrl": "https://alia.onl/docs",
+		"termsStatementUrl": "https://oxy.so/legal/terms",
+		"privacyStatementUrl": "https://oxy.so/legal/privacy",
+		"skusDocumentationUrl": "https://alia.onl/pricing",
+		"publicCodeMatchesUrl": "",
+		"manageSettingsUrl": "https://alia.onl/settings",
+		"managePlanUrl": "https://alia.onl/account",
+		"manageOverageUrl": "https://alia.onl/account",
+		"upgradePlanUrl": "https://alia.onl/pricing",
+		"signUpUrl": "https://alia.onl/signup",
 		"provider": {
 			"default": {
-				"id": "github",
-				"name": "GitHub"
-			},
-			"enterprise": {
-				"id": "github-enterprise",
-				"name": "GHE.com"
-			},
-			"google": {
-				"id": "google",
-				"name": "Google"
-			},
-			"apple": {
-				"id": "apple",
-				"name": "Apple"
+				"id": "alia",
+				"name": "Alia"
 			}
 		},
-		"providerUriSetting": "github-enterprise.uri",
-		"providerScopes": [
-			[
-				"read:user",
-				"user:email",
-				"repo",
-				"workflow"
-			],
-			[
-				"user:email"
-			],
-			[
-				"read:user"
-			]
-		],
-		"entitlementUrl": "https://api.github.com/copilot_internal/user",
-		"entitlementSignupLimitedUrl": "https://api.github.com/copilot_internal/subscribe_limited_user",
-		"chatQuotaExceededContext": "github.copilot.chat.quotaExceeded",
-		"completionsQuotaExceededContext": "github.copilot.completions.quotaExceeded",
-		"walkthroughCommand": "github.copilot.open.walkthrough",
-		"completionsMenuCommand": "github.copilot.toggleStatusMenu",
-		"completionsRefreshTokenCommand": "github.copilot.signIn",
-		"chatRefreshTokenCommand": "github.copilot.refreshToken",
-		"generateCommitMessageCommand": "github.copilot.git.generateCommitMessage",
-		"resolveMergeConflictsCommand": "github.copilot.git.resolveMergeConflicts",
-		"completionsAdvancedSetting": "github.copilot.advanced",
-		"completionsEnablementSetting": "github.copilot.enable",
-		"nextEditSuggestionsSetting": "github.copilot.nextEditSuggestions.enabled",
-		"tokenEntitlementUrl": "https://api.github.com/copilot_internal/v2/token",
-		"mcpRegistryDataUrl": "https://api.github.com/copilot/mcp_registry"
+		"providerScopes": [],
+		"entitlementUrl": "https://api.alia.onl/user",
+		"entitlementSignupLimitedUrl": "https://api.alia.onl/subscribe",
+		"chatQuotaExceededContext": "codea.chat.quotaExceeded",
+		"completionsQuotaExceededContext": "codea.completions.quotaExceeded",
+		"walkthroughCommand": "codea.openWalkthrough",
+		"completionsMenuCommand": "codea.toggleStatusMenu",
+		"completionsRefreshTokenCommand": "codea.signIn",
+		"chatRefreshTokenCommand": "codea.refreshToken",
+		"generateCommitMessageCommand": "codea.git.generateCommitMessage",
+		"resolveMergeConflictsCommand": "codea.git.resolveMergeConflicts",
+		"completionsAdvancedSetting": "codea.advanced",
+		"completionsEnablementSetting": "codea.enable",
+		"nextEditSuggestionsSetting": "codea.nextEditSuggestions.enabled",
+		"tokenEntitlementUrl": "https://api.alia.onl/token",
+		"mcpRegistryDataUrl": "https://api.alia.onl/mcp_registry"
 	},
 	"trustedExtensionAuthAccess": {
-		"github": [
-			"GitHub.copilot-chat"
-		],
-		"github-enterprise": [
-			"GitHub.copilot-chat"
+		"alia": [
+			"Oxy.alia-codea"
 		]
 	}
 }

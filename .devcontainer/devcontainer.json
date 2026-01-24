@@ -1,5 +1,5 @@
 {
-	"name": "Code - OSS",
+	"name": "Codea Studio Code",
 	"build": {
 		"dockerfile": "Dockerfile"
 	},

@@ -1,6 +1,6 @@
-Template: @@NAME@@/add-microsoft-repo
+Template: @@NAME@@/add-repo
 Type: boolean
-Default: true
-Description: Add Microsoft apt repository for Visual Studio Code?
- The installer would like to add the Microsoft repository and signing
- key to update VS Code through apt.
+Default: false
+Description: Add apt repository for Codea Studio Code?
+ The installer would like to add the repository and signing
+ key to update Codea Studio Code through apt.

@@ -1,9 +1,9 @@
 {
-  "name": "code-oss-dev",
+  "name": "codea-studio-code",
   "version": "1.109.0",
   "distro": "95dae17030071983e9d039a02bca8a9522b9fa2c",
   "author": {
-    "name": "Microsoft Corporation"
+    "name": "Oxy"
   },
   "license": "MIT",
   "main": "./out/main.js",

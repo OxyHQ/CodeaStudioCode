@@ -14,6 +14,18 @@
   "contributes": {
     "themes": [
       {
+        "id": "Codea Studio Dark",
+        "label": "%codeaStudioDarkThemeLabel%",
+        "uiTheme": "vs-dark",
+        "path": "./themes/codea_studio_dark.json"
+      },
+      {
+        "id": "Codea Studio Light",
+        "label": "%codeaStudioLightThemeLabel%",
+        "uiTheme": "vs",
+        "path": "./themes/codea_studio_light.json"
+      },
+      {
         "id": "Default Dark+",
         "label": "%darkPlusColorThemeLabel%",
         "uiTheme": "vs-dark",
