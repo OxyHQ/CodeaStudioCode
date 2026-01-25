@@ -39,16 +39,16 @@ commands:
   setup-node:
     steps:
       - run:
-          name: Install Node.js 20
+          name: Install Node.js 22.21.1
           command: |
             if [ "$(uname)" == "Darwin" ] || [ "$(uname)" == "Linux" ]; then
               curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
               export NVM_DIR="$HOME/.nvm"
               [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-              nvm install 20
-              nvm use 20
+              nvm install 22.21.1
+              nvm use 22.21.1
             else
-              choco install nodejs --version=20.9.0 -y
+              choco install nodejs --version=22.21.1 -y
             fi
 
   install-linux-deps:
