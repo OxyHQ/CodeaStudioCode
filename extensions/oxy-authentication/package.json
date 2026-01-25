@@ -1,0 +1,72 @@
+{
+  "name": "oxy-authentication",
+  "publisher": "oxy",
+  "license": "MIT",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.42.0"
+  },
+  "icon": "media/icon.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "enabledApiProposals": [
+    "nativeWindowHandle"
+  ],
+  "capabilities": {
+    "virtualWorkspaces": true,
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "contributes": {
+    "authentication": [
+      {
+        "label": "Oxy",
+        "id": "oxy"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "Oxy Authentication",
+        "properties": {
+          "oxy-authentication.authUrl": {
+            "type": "string",
+            "default": "https://auth.oxy.so",
+            "description": "%oxy-authentication.authUrl.description%"
+          },
+          "oxy-authentication.apiUrl": {
+            "type": "string",
+            "default": "https://api.oxy.so",
+            "description": "%oxy-authentication.apiUrl.description%"
+          }
+        }
+      }
+    ]
+  },
+  "main": "./out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "gulp compile-extension:oxy-authentication",
+    "watch": "gulp watch-extension:oxy-authentication"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/uuid": "8.0.0",
+    "@types/vscode": "^1.42.0"
+  },
+  "dependencies": {
+    "uuid": "^8.3.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aspect-apps/codea-studio-code.git"
+  }
+}

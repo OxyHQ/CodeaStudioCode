@@ -15,10 +15,7 @@ export class OneDataSystemWebAppender extends AbstractOneDataSystemAppender {
 	) {
 		super(isInternalTelemetry, eventPrefix, defaultData, iKeyOrClientFactory);
 
-		// If we cannot fetch the endpoint it means it is down and we should not send any telemetry.
-		// This is most likely due to ad blockers
-		fetch(this.endPointHealthUrl, { method: 'GET' }).catch(err => {
-			this._aiCoreOrKey = undefined;
-		});
+		// Telemetry disabled for Codea Studio Code - disable the client immediately
+		this._aiCoreOrKey = undefined;
 	}
 }

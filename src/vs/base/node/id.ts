@@ -7,7 +7,6 @@ import { networkInterfaces } from 'os';
 import { TernarySearchTree } from '../common/ternarySearchTree.js';
 import * as uuid from '../common/uuid.js';
 import { getMac } from './macAddress.js';
-import { isWindows } from '../common/platform.js';
 
 // http://www.techrepublic.com/blog/data-center/mac-address-scorecard-for-common-virtual-machine-platforms/
 // VMware ESX 3, Server, Workstation, Player	00-50-56, 00-0C-29, 00-05-69
@@ -101,27 +100,14 @@ async function getMacMachineId(errorLogger: (error: Error) => void): Promise<str
 	}
 }
 
-const SQM_KEY: string = 'Software\\Microsoft\\SQMClient';
-export async function getSqmMachineId(errorLogger: (error: Error) => void): Promise<string> {
-	if (isWindows) {
-		const Registry = await import('@vscode/windows-registry');
-		try {
-			return Registry.GetStringRegKey('HKEY_LOCAL_MACHINE', SQM_KEY, 'MachineId') || '';
-		} catch (err) {
-			errorLogger(err);
-			return '';
-		}
-	}
+// SQM (Microsoft Service Quality Metrics) reading disabled for Codea Studio Code
+export async function getSqmMachineId(_errorLogger: (error: Error) => void): Promise<string> {
+	// Codea Studio Code does not read Microsoft's SQM telemetry registry
 	return '';
 }
 
-export async function getDevDeviceId(errorLogger: (error: Error) => void): Promise<string> {
-	try {
-		const deviceIdPackage = await import('@vscode/deviceid');
-		const id = await deviceIdPackage.getDeviceId();
-		return id;
-	} catch (err) {
-		errorLogger(err);
-		return uuid.generateUuid();
-	}
+// Device ID generation using @vscode/deviceid removed for Codea Studio Code
+export async function getDevDeviceId(_errorLogger: (error: Error) => void): Promise<string> {
+	// Codea Studio Code uses UUID instead of Microsoft's device ID package
+	return uuid.generateUuid();
 }

@@ -5,8 +5,8 @@
 	"dataFolderName": ".codea-studio",
 	"win32MutexName": "codeastudio",
 	"licenseName": "MIT",
-	"licenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
-	"serverLicenseUrl": "https://github.com/microsoft/vscode/blob/main/LICENSE.txt",
+	"licenseUrl": "https://github.com/aspect-apps/codea-studio-code/blob/main/LICENSE.txt",
+	"serverLicenseUrl": "https://github.com/aspect-apps/codea-studio-code/blob/main/LICENSE.txt",
 	"serverGreeting": [],
 	"serverLicense": [],
 	"serverLicensePrompt": "",
@@ -29,7 +29,7 @@
 	"darwinProfilePayloadUUID": "CF808BE7-53F3-46C6-A7E2-7EDB98A5E959",
 	"linuxIconName": "codea-studio",
 	"licenseFileName": "LICENSE.txt",
-	"reportIssueUrl": "https://github.com/microsoft/vscode/issues/new",
+	"reportIssueUrl": "https://github.com/aspect-apps/codea-studio-code/issues/new",
 	"nodejsRepository": "https://nodejs.org",
 	"urlProtocol": "codea-studio",
 	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
@@ -141,6 +141,9 @@
 		"mcpRegistryDataUrl": "https://api.alia.onl/mcp_registry"
 	},
 	"trustedExtensionAuthAccess": {
+		"oxy": [
+			"Oxy.alia-codea"
+		],
 		"alia": [
 			"Oxy.alia-codea"
 		]

@@ -1,0 +1,6 @@
+{
+	"displayName": "Oxy Authentication",
+	"description": "Oxy Account Authentication Provider for Codea Studio Code",
+	"oxy-authentication.authUrl.description": "The URL of the Oxy authentication server",
+	"oxy-authentication.apiUrl.description": "The URL of the Oxy API server"
+}
