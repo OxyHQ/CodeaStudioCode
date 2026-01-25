@@ -76,6 +76,18 @@ async function main() {
 
 	serverArgs.push('--sourcesPath', APP_ROOT);
 
+	// Add built-in extensions
+	const builtInExtensionsPath = path.join(APP_ROOT, '.build', 'builtInExtensions');
+	if (fs.existsSync(builtInExtensionsPath)) {
+		const builtInExtensions = fs.readdirSync(builtInExtensionsPath);
+		for (const ext of builtInExtensions) {
+			const extPath = path.join(builtInExtensionsPath, ext);
+			if (fs.statSync(extPath).isDirectory()) {
+				serverArgs.push('--extensionPath', extPath);
+			}
+		}
+	}
+
 	serverArgs.push(...process.argv.slice(2).filter(v => !v.startsWith('--playground') && v !== '--no-playground'));
 
 	startServer(serverArgs);
