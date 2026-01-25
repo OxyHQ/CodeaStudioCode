@@ -103,7 +103,7 @@ import { isEqual } from '../../../../../base/common/resources.js';
 
 const $ = dom.$;
 
-const COPILOT_USERNAME = 'GitHub Copilot';
+const ALIA_USERNAME = 'Alia';
 
 export interface IChatListItemTemplate {
 	currentElement?: ChatTreeItem;
@@ -668,8 +668,8 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
 		}
 
 		templateData.username.textContent = element.username;
-		templateData.username.classList.toggle('hidden', element.username === COPILOT_USERNAME);
-		templateData.avatarContainer.classList.toggle('hidden', element.username === COPILOT_USERNAME);
+		templateData.username.classList.toggle('hidden', element.username === ALIA_USERNAME);
+		templateData.avatarContainer.classList.toggle('hidden', element.username === ALIA_USERNAME);
 
 		this.hoverHidden(templateData.requestHover);
 		dom.clearNode(templateData.detail);
