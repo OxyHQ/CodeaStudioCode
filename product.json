@@ -132,8 +132,8 @@
 			}
 		},
 		"providerScopes": [],
-		"entitlementUrl": "https://api.alia.onl/user",
-		"entitlementSignupLimitedUrl": "https://api.alia.onl/subscribe",
+		"entitlementUrl": "https://api.alia.onl/codea/user",
+		"entitlementSignupLimitedUrl": "https://alia.onl/subscribe",
 		"chatQuotaExceededContext": "codea.chat.quotaExceeded",
 		"completionsQuotaExceededContext": "codea.completions.quotaExceeded",
 		"walkthroughCommand": "codea.openWalkthrough",
@@ -145,8 +145,8 @@
 		"completionsAdvancedSetting": "codea.temperature",
 		"completionsEnablementSetting": "codea.enableInlineCompletions",
 		"nextEditSuggestionsSetting": "codea.enableChatParticipant",
-		"tokenEntitlementUrl": "https://api.alia.onl/token",
-		"mcpRegistryDataUrl": "https://api.alia.onl/mcp_registry"
+		"tokenEntitlementUrl": "https://api.alia.onl/codea/token",
+		"mcpRegistryDataUrl": "https://api.alia.onl/codea/mcp_registry"
 	},
 	"trustedExtensionAuthAccess": {
 		"oxy": [

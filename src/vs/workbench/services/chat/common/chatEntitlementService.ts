@@ -682,7 +682,7 @@ export class ChatEntitlementRequests extends Disposable {
 		this.logService.trace(`[chat entitlement]: resolved to ${entitlements.entitlement}, quotas: ${JSON.stringify(entitlements.quotas)}`);
 		this.telemetryService.publicLog2<EntitlementEvent, EntitlementClassification>('chatInstallEntitlement', {
 			entitlement: entitlements.entitlement,
-			tid: entitlementsData.analytics_tracking_id,
+			tid: entitlementsData.analytics_tracking_id ?? '',
 			sku: entitlements.sku,
 			quotaChat: entitlements.quotas?.chat?.remaining,
 			quotaPremiumChat: entitlements.quotas?.premiumChat?.remaining,
