@@ -48,6 +48,19 @@ export const codiconsDerived = {
 	lightbulbSparkleAutofix: register('lightbulb-sparkle-autofix', 0xec1f),
 	debugBreakpointPending: register('debug-breakpoint-pending', 0xebd9),
 
+	// Alia AI branding (aliases for copilot icons)
+	alia: register('alia', 0xec1e),                         // copilot
+	aliaWarning: register('alia-warning', 0xec38),          // copilot-warning
+	aliaLarge: register('alia-large', 0xec3a),              // copilot-large
+	aliaWarningLarge: register('alia-warning-large', 0xec3b), // copilot-warning-large
+	aliaBlocked: register('alia-blocked', 0xec3d),          // copilot-blocked
+	aliaNotConnected: register('alia-not-connected', 0xec3e), // copilot-not-connected
+	aliaUnavailable: register('alia-unavailable', 0xec42),  // copilot-unavailable
+	aliaInProgress: register('alia-in-progress', 0xec4c),   // copilot-in-progress
+	aliaError: register('alia-error', 0xec4d),              // copilot-error
+	aliaSuccess: register('alia-success', 0xec4e),          // copilot-success
+	aliaSnooze: register('alia-snooze', 0xec52),            // copilot-snooze
+
 } as const;
 
 /**
