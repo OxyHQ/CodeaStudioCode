@@ -12,7 +12,10 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "api": "none",
+  "activationEvents": [
+    "onAuthenticationRequest:oxy"
+  ],
   "enabledApiProposals": [
     "nativeWindowHandle"
   ],
@@ -52,10 +55,13 @@
     ]
   },
   "main": "./out/extension.js",
+  "browser": "./dist/browser/extension.js",
   "scripts": {
     "vscode:prepublish": "npm run compile",
     "compile": "gulp compile-extension:oxy-authentication",
-    "watch": "gulp watch-extension:oxy-authentication"
+    "compile-web": "npx webpack-cli --config extension-browser.webpack.config --mode none",
+    "watch": "gulp watch-extension:oxy-authentication",
+    "watch-web": "npx webpack-cli --config extension-browser.webpack.config --mode none --watch"
   },
   "devDependencies": {
     "@types/node": "22.x",

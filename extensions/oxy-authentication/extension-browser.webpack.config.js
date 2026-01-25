@@ -1,0 +1,20 @@
+/*---------------------------------------------------------------------------------------------
+ *  Codea by Oxy. Built to be open, shared, and pushed forward together.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+// @ts-check
+import path from 'path';
+import { browser as withBrowserDefaults } from '../shared.webpack.config.mjs';
+
+export default withBrowserDefaults({
+	context: import.meta.dirname,
+	node: false,
+	entry: {
+		extension: './src/extension.ts',
+	},
+	resolve: {
+		alias: {
+			'uuid': path.resolve(import.meta.dirname, 'node_modules/uuid/dist/esm-browser/index.js'),
+		}
+	}
+});
