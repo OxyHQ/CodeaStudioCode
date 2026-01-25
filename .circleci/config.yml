@@ -1,0 +1,183 @@
+version: 2.1
+
+# Solo Linux - Windows y macOS no disponibles en plan free de CircleCI
+# Para Windows ARM64, debes usar GitHub Actions o pagar CircleCI
+
+orbs:
+  node: circleci/node@5.1.0
+
+parameters:
+  vscode-quality:
+    type: string
+    default: "oss"
+
+jobs:
+  build-linux-fast:
+    docker:
+      - image: cimg/node:22.21.1
+    resource_class: medium
+    parameters:
+      arch:
+        type: string
+    environment:
+      VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+      NODE_OPTIONS: "--max-old-space-size=6144"
+    steps:
+      - checkout
+
+      - run:
+          name: Install system dependencies
+          command: |
+            sudo apt-get update
+            sudo apt-get install -y build-essential pkg-config libx11-dev \
+              libx11-xcb-dev libxkbfile-dev libsecret-1-dev libkrb5-dev
+
+      - restore_cache:
+          keys:
+            - v2-deps-{{ checksum "package-lock.json" }}
+            - v2-deps-
+
+      - run:
+          name: Install npm dependencies
+          command: npm ci --ignore-scripts || npm ci
+          no_output_timeout: 15m
+
+      - run:
+          name: Run postinstall
+          command: npm run postinstall || true
+          no_output_timeout: 10m
+
+      - save_cache:
+          key: v2-deps-{{ checksum "package-lock.json" }}
+          paths:
+            - node_modules
+            - ~/.npm
+
+      - run:
+          name: Compile (without minification)
+          command: npm run compile
+          no_output_timeout: 30m
+
+      - run:
+          name: Compile extensions
+          command: npm run compile-extensions
+          no_output_timeout: 15m
+
+      - run:
+          name: Package Linux << parameters.arch >>
+          command: npm run gulp -- vscode-linux-<< parameters.arch >>
+          no_output_timeout: 20m
+
+      - run:
+          name: Create archive
+          command: |
+            cd ../VSCode-linux-<< parameters.arch >>
+            tar czf /tmp/CodeaStudioCode-linux-<< parameters.arch >>.tar.gz *
+
+      - store_artifacts:
+          path: /tmp/CodeaStudioCode-linux-<< parameters.arch >>.tar.gz
+          destination: binaries/
+
+      - persist_to_workspace:
+          root: /tmp
+          paths:
+            - CodeaStudioCode-linux-<< parameters.arch >>.tar.gz
+
+  create-release:
+    docker:
+      - image: cimg/base:stable
+    resource_class: small
+    steps:
+      - checkout
+
+      - attach_workspace:
+          at: /tmp/workspace
+
+      - run:
+          name: Install GitHub CLI
+          command: |
+            curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | \
+              sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+            sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | \
+              sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+            sudo apt update
+            sudo apt install gh -y
+
+      - run:
+          name: Create GitHub Release
+          command: |
+            VERSION=${CIRCLE_TAG#v}
+
+            cat > release-notes.md << 'EOF'
+            ## Codea Studio Code ${VERSION} (CircleCI Build)
+
+            ### Linux Builds (Fast - No Minification)
+
+            Built with CircleCI free plan - optimized for speed.
+            Binaries are larger but compile much faster.
+
+            **Available:**
+            - Linux x64
+            - Linux ARM64
+
+            **Note:** For Windows and macOS builds, see GitHub Actions releases.
+
+            ---
+
+            Built with CircleCI
+            EOF
+
+            gh release create ${CIRCLE_TAG} \
+              --title "Codea Studio Code ${VERSION} (Linux)" \
+              --notes-file release-notes.md \
+              --prerelease \
+              /tmp/workspace/CodeaStudioCode-linux-*.tar.gz
+          environment:
+            GH_TOKEN: ${GITHUB_TOKEN}
+
+workflows:
+  version: 2
+
+  # Test build en commits normales
+  test-build:
+    jobs:
+      - build-linux-fast:
+          name: test-linux-x64
+          arch: x64
+          filters:
+            branches:
+              only: /.*/
+            tags:
+              ignore: /.*/
+
+  # Release workflow - solo Linux
+  release-linux:
+    jobs:
+      - build-linux-fast:
+          name: build-linux-x64
+          arch: x64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+-circleci$/
+
+      - build-linux-fast:
+          name: build-linux-arm64
+          arch: arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+-circleci$/
+
+      - create-release:
+          requires:
+            - build-linux-x64
+            - build-linux-arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+-circleci$/

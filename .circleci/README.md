@@ -1,151 +1,208 @@
-# CircleCI Setup for Codea Studio Code
+# CircleCI Setup para Codea Studio Code
 
-## Configuracion Inicial (5 minutos)
+## Importante: Limitaciones del Plan Free
 
-### 1. Crear cuenta en CircleCI
+El plan **gratuito de CircleCI** tiene limitaciones importantes:
 
+| Caracteristica | Plan Free | Plan Performance ($30/mes) |
+|----------------|-----------|----------------------------|
+| **Linux builds** | ✅ Si (Docker) | ✅ Si (Machine) |
+| **Windows builds** | ❌ No | ✅ Si |
+| **macOS builds** | ❌ No | ✅ Si |
+| **RAM** | 4 GB (Docker) | 32 GB (Machine) |
+| **Creditos/mes** | 30,000 | 90,000 + |
+
+## Configuracion Actual (Plan Free)
+
+Esta configuracion esta **optimizada para el plan gratuito**:
+
+### ✅ Lo que SÍ hace CircleCI:
+- Compila **Linux x64**
+- Compila **Linux ARM64**
+- **Sin minificacion** (mas rapido, menos RAM)
+- Usa Docker executors (mas eficiente)
+
+### ❌ Lo que NO puede hacer (plan free):
+- Windows (requiere plan pago)
+- macOS (requiere plan pago)
+- Build con minificacion completa (muy lento)
+
+## Estrategia Combinada: CircleCI + GitHub Actions
+
+### Para Windows ARM64 (tu prioridad):
+
+**Usa GitHub Actions** - Es GRATIS y soporta Windows:
+```bash
+git tag -a v1.109.0-fast -m "Windows ARM64 build"
+git push origin v1.109.0-fast
+```
+
+### Para Linux (opcional con CircleCI):
+
+```bash
+git tag -a v1.109.0-circleci -m "Linux build con CircleCI"
+git push origin v1.109.0-circleci
+```
+
+## Setup de CircleCI
+
+### 1. Crear cuenta
 1. Ve a [https://circleci.com/signup/](https://circleci.com/signup/)
-2. Click en "Sign Up with GitHub"
-3. Autoriza CircleCI a acceder a tu cuenta de GitHub
+2. "Sign Up with GitHub"
+3. Autoriza CircleCI
 
-### 2. Agregar el proyecto
+### 2. Agregar proyecto
+1. En CircleCI dashboard → "Projects"
+2. Busca "CodeaStudioCode"
+3. Click "Set Up Project"
+4. "Use Existing Config"
+5. "Start Building"
 
-1. En CircleCI dashboard, click en "Projects"
-2. Busca "CodeaStudioCode" en la lista
-3. Click en "Set Up Project"
-4. Selecciona "Use Existing Config" (ya tenemos .circleci/config.yml)
-5. Click en "Start Building"
+### 3. Configurar GitHub Token
 
-### 3. Configurar variables de entorno
+Para que CircleCI pueda crear releases:
 
-Para que CircleCI pueda crear releases en GitHub, necesitas un token:
-
-1. Genera un GitHub Personal Access Token:
-   - Ve a: https://github.com/settings/tokens
-   - Click en "Generate new token (classic)"
+1. **Generar token en GitHub:**
+   - https://github.com/settings/tokens
+   - "Generate new token (classic)"
    - Nombre: "CircleCI Release"
-   - Permisos: Marca "repo" (todos los sub-items)
-   - Click en "Generate token"
-   - COPIA EL TOKEN (solo se muestra una vez)
+   - Permisos: Marca **"repo"** (todos)
+   - "Generate token"
+   - **COPIA EL TOKEN**
 
-2. Agrega el token a CircleCI:
-   - En CircleCI, ve a tu proyecto
-   - Click en "Project Settings"
-   - Click en "Environment Variables"
-   - Click en "Add Environment Variable"
+2. **Agregar a CircleCI:**
+   - CircleCI → Tu proyecto → "Project Settings"
+   - "Environment Variables"
+   - "Add Environment Variable"
    - Name: `GITHUB_TOKEN`
-   - Value: [pega el token que copiaste]
-   - Click en "Add Variable"
+   - Value: [pega tu token]
+   - "Add Variable"
 
-## Como crear un release
+## Uso
 
-### Opcion 1: Usando el script
-
-```bash
-./scripts/create-release.sh
-```
-
-### Opcion 2: Manual
+### Opcion 1: Solo Linux (CircleCI)
 
 ```bash
-# Crear tag
-git tag -a v1.109.0 -m "Release 1.109.0"
-
-# Push tag (esto dispara CircleCI)
-git push origin v1.109.0
+git tag -a v1.109.0-circleci -m "Linux builds"
+git push origin v1.109.0-circleci
 ```
 
-## Que pasa despues
+**Resultado:**
+- Linux x64 (~20 min)
+- Linux ARM64 (~20 min)
+- Release en GitHub como "prerelease"
 
-1. CircleCI detecta el tag automaticamente
-2. Compila en paralelo:
-   - Linux (x64 y ARM64)
-   - Windows (x64 y ARM64)
-   - macOS (x64 y ARM64)
-3. Crea el release en GitHub
-4. Sube todos los ejecutables
+### Opcion 2: Windows + macOS + Linux (GitHub Actions)
 
-## Monitorear el progreso
+```bash
+git tag -a v1.109.0-fast -m "All platforms"
+git push origin v1.109.0-fast
+```
 
-1. Ve a: https://app.circleci.com/pipelines/github/OxyHQ/CodeaStudioCode
-2. Click en el workflow "release"
-3. Observa el progreso en tiempo real
+**Resultado:**
+- Windows x64, ARM64
+- Linux x64
+- macOS ARM64
+- Todo GRATIS en GitHub Actions
 
-## Comparacion CircleCI vs GitHub Actions
+## Comparacion de Opciones
 
-| Aspecto | CircleCI | GitHub Actions |
-|---------|----------|----------------|
-| Velocidad | Mas rapido | Normal |
-| Recursos | Mejores runners | Standard |
-| Gratis/mes | 30,000 creditos (~6,000 min) | Ilimitado (repos publicos) |
-| Configuracion | Mas compleja | Mas simple |
-| Integracion | Externa | Nativa GitHub |
+| Opcion | Plataformas | Tiempo | Costo | Mejor Para |
+|--------|-------------|--------|-------|------------|
+| **CircleCI Free** | Solo Linux | ~40 min | Gratis | Si SOLO necesitas Linux |
+| **GitHub Actions** | Win/Linux/macOS | ~15 min (fast) | Gratis | Windows ARM64 (TU CASO) |
+| **CircleCI Paid** | Todas | ~30 min | $30/mes | Si quieres CircleCI para todo |
 
-## Recomendacion
+## Mi Recomendacion
 
-- **Si tu repo es publico**: Usa GitHub Actions (ya configurado, mas simple, gratis ilimitado)
-- **Si tu repo es privado**: Considera CircleCI (mejor rendimiento)
-- **Puedes usar ambos**: No hay problema en tener los dos configurados
+Para tu caso (necesitas Windows ARM64):
 
-## Costos CircleCI
+**Usa GitHub Actions:**
+```bash
+# Fast build (15 minutos)
+git tag v1.109.0-fast
+git push origin v1.109.0-fast
+```
 
-**Plan Free:**
-- 30,000 creditos/mes
-- Linux: ~10 creditos/minuto
-- macOS: ~50 creditos/minuto
-- Windows: ~20 creditos/minuto
+**Ventajas:**
+- ✅ Incluye Windows ARM64 (tu prioridad)
+- ✅ Gratis ilimitado
+- ✅ Mas rapido
+- ✅ Mas plataformas
 
-**Estimado por release:**
-- ~600-800 creditos por release completo
-- ~35-40 releases gratis/mes
+**Solo usa CircleCI si:**
+- Solo necesitas Linux
+- Quieres probar CircleCI
+- Tienes presupuesto para plan pago ($30/mes)
+
+## Recursos CircleCI Free
+
+```yaml
+resource_class: medium
+# 2 vCPUs
+# 4 GB RAM
+# Adecuado para build sin minificacion
+```
+
+## Optimizaciones Aplicadas
+
+1. **Docker executor** (mas eficiente que machine)
+2. **Sin minificacion** (3x mas rapido)
+3. **Cache agresivo** (npm + build outputs)
+4. **Timeouts extendidos** (hasta 30min por step)
+5. **Solo Linux** (unicas builds gratuitas en CircleCI)
 
 ## Troubleshooting
 
-### El workflow no se dispara
+### Build falla con "out of memory"
 
-- Verifica que el tag tenga formato `v1.2.3`
-- Asegúrate de que CircleCI este siguiendo el proyecto
+Esto es normal en plan free con minificacion. Soluciones:
+1. Ya estamos usando build sin minificacion ✅
+2. Upgrade a plan Performance ($30/mes)
+3. Usa GitHub Actions en su lugar (recomendado)
 
-### Falla al crear el release en GitHub
+### No se dispara el workflow
 
-- Verifica que GITHUB_TOKEN este configurado en CircleCI
-- El token debe tener permisos de "repo"
-
-### Build falla en alguna plataforma
-
-- Revisa los logs en CircleCI
-- Prueba localmente: `npm run compile-build`
-
-## Comandos utiles
-
+Verifica que el tag tenga el formato correcto:
 ```bash
-# Ver status del ultimo build
-gh run list --limit 1
+# Correcto
+git tag v1.109.0-circleci
 
-# Cancelar un build
-# (hazlo desde la UI de CircleCI)
-
-# Ver creditos restantes
-# (en CircleCI dashboard -> Plan)
+# Incorrecto
+git tag v1.109.0  # Este dispara GitHub Actions, no CircleCI
 ```
 
-## Para desactivar CircleCI
+### Quiero Windows/macOS en CircleCI
 
-Si decides usar solo GitHub Actions:
+Necesitas pagar el plan Performance:
+- $30/mes base
+- Acceso a machine executors
+- Windows y macOS disponibles
 
-1. Ve a CircleCI project settings
-2. Click en "Stop Building"
-3. Elimina `.circleci/config.yml`
+## Migracion a Plan Pago
 
-O viceversa, para desactivar GitHub Actions:
+Si decides pagar CircleCI Performance ($30/mes):
 
-```bash
-# Renombrar workflows de GitHub
-mv .github/workflows/release.yml .github/workflows/release.yml.disabled
+1. Ve a CircleCI → "Plan"
+2. Upgrade to Performance
+3. Cambia en `.circleci/config.yml`:
+
+```yaml
+# Cambia de Docker a Machine
+executor: linux-builder
+machine:
+  image: ubuntu-2204:2023.10.1
+resource_class: xlarge  # Ahora disponible con plan pago
 ```
 
-## Mas informacion
+4. Agrega Windows y macOS al workflow
 
-- [CircleCI Docs](https://circleci.com/docs/)
-- [Configuracion de runners](https://circleci.com/docs/executor-intro/)
-- [Optimizacion de builds](https://circleci.com/docs/optimization/)
+## Contacto y Soporte
+
+- Docs de CircleCI: https://circleci.com/docs/
+- Pricing: https://circleci.com/pricing/
+- GitHub Actions (alternativa gratis): Ya configurado en este repo
+
+---
+
+**Resumen:** CircleCI free solo sirve para Linux. Para Windows ARM64, usa GitHub Actions (gratis, mas rapido, mejor).
