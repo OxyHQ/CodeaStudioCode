@@ -22,6 +22,7 @@ export interface IExtensionDefinition {
 	repo: string;
 	platforms?: string[];
 	vsix?: string;
+	source?: 'marketplace' | 'github'; // Force download from specific source
 	metadata: {
 		id: string;
 		publisherId: {
@@ -73,7 +74,10 @@ function getExtensionDownloadStream(extension: IExtensionDefinition) {
 
 	if (extension.vsix) {
 		input = ext.fromVsix(path.join(root, extension.vsix), extension);
-	} else if (productjson.extensionsGallery?.serviceUrl) {
+	} else if (extension.source === 'github') {
+		// Force download from GitHub releases even if marketplace is configured
+		input = ext.fromGithub(extension);
+	} else if (productjson.extensionsGallery?.serviceUrl && extension.source !== 'github') {
 		input = ext.fromMarketplace(productjson.extensionsGallery.serviceUrl, extension);
 	} else {
 		input = ext.fromGithub(extension);
