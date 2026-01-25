@@ -43,12 +43,12 @@ export class LanguageModelStatsService extends Disposable implements ILanguageMo
 
 }
 
-export const CopilotUsageExtensionFeatureId = 'copilot';
+export const CopilotUsageExtensionFeatureId = 'alia';
 Registry.as<IExtensionFeaturesRegistry>(Extensions.ExtensionFeaturesRegistry).registerExtensionFeature({
 	id: CopilotUsageExtensionFeatureId,
-	label: localize('Language Models', "Copilot"),
+	label: localize('Language Models', "Alia"),
 	description: localize('languageModels', "Language models usage statistics of this extension."),
-	icon: Codicon.copilot,
+	icon: Codicon.alia,
 	access: {
 		canToggle: false
 	},
