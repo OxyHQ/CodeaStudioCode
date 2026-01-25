@@ -15,7 +15,7 @@ executors:
   linux-builder:
     machine:
       image: ubuntu-2204:2023.10.1
-    resource_class: xlarge
+    resource_class: large
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
       NODE_OPTIONS: "--max-old-space-size=8192"
@@ -31,7 +31,7 @@ executors:
   windows-builder:
     machine:
       image: windows-server-2022-gui:current
-    resource_class: xlarge
+    resource_class: large
     shell: bash.exe
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>

@@ -13,6 +13,7 @@ permissions:
 
 env:
   VSCODE_QUALITY: 'oss'
+  NODE_OPTIONS: '--max-old-space-size=8192'
 
 jobs:
   build-all:
