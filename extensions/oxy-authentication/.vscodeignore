@@ -1,4 +1,6 @@
-.vscode/**
+.gitignore
 src/**
+out/**
+extension-browser.webpack.config.js
 tsconfig.json
-out/**/*.map
+package-lock.json
