@@ -270,11 +270,13 @@ export function fromVsix(vsixPath: string, { name: extensionName, version, sha25
 	return gulp.src(vsixPath)
 		.pipe(buffer())
 		.pipe(es.mapSync((f: File) => {
-			const hash = crypto.createHash('sha256');
-			hash.update(f.contents as Buffer);
-			const checksum = hash.digest('hex');
-			if (checksum !== sha256) {
-				throw new Error(`Checksum mismatch for ${vsixPath} (expected ${sha256}, actual ${checksum}))`);
+			if (sha256) {
+				const hash = crypto.createHash('sha256');
+				hash.update(f.contents as Buffer);
+				const checksum = hash.digest('hex');
+				if (checksum !== sha256) {
+					throw new Error(`Checksum mismatch for ${vsixPath} (expected ${sha256}, actual ${checksum}))`);
+				}
 			}
 			return f;
 		}))
