@@ -206,10 +206,7 @@ jobs:
       - run:
           name: Generate changelog
           command: |
-            # Extraer version del tag
             VERSION=${CIRCLE_TAG#v}
-
-            # Obtener tag anterior
             PREV_TAG=$(git describe --tags --abbrev=0 ${CIRCLE_TAG}^ 2>/dev/null || echo "")
 
             if [ -z "$PREV_TAG" ]; then
@@ -218,27 +215,24 @@ jobs:
               CHANGELOG=$(git log ${PREV_TAG}..${CIRCLE_TAG} --pretty=format:"- %s (%h)" --no-merges)
             fi
 
-            # Crear archivo de release notes
-            cat > release-notes.md << EOF
-            ## Codea Studio Code ${VERSION}
-
-            ### Changes
-
-            ${CHANGELOG}
-
-            ### Downloads
-
-            - Windows (x64): CodeaStudioCode-win32-x64.zip
-            - Windows (ARM64): CodeaStudioCode-win32-arm64.zip
-            - Linux (x64): CodeaStudioCode-linux-x64.tar.gz
-            - Linux (ARM64): CodeaStudioCode-linux-arm64.tar.gz
-            - macOS (Intel): CodeaStudioCode-darwin-x64.tar.gz
-            - macOS (Apple Silicon): CodeaStudioCode-darwin-arm64.tar.gz
-
-            ---
-
-            Built with CircleCI
-            EOF
+            echo "## Codea Studio Code ${VERSION}" > release-notes.md
+            echo "" >> release-notes.md
+            echo "### Changes" >> release-notes.md
+            echo "" >> release-notes.md
+            echo "${CHANGELOG}" >> release-notes.md
+            echo "" >> release-notes.md
+            echo "### Downloads" >> release-notes.md
+            echo "" >> release-notes.md
+            echo "- Windows (x64): CodeaStudioCode-win32-x64.zip" >> release-notes.md
+            echo "- Windows (ARM64): CodeaStudioCode-win32-arm64.zip" >> release-notes.md
+            echo "- Linux (x64): CodeaStudioCode-linux-x64.tar.gz" >> release-notes.md
+            echo "- Linux (ARM64): CodeaStudioCode-linux-arm64.tar.gz" >> release-notes.md
+            echo "- macOS (Intel): CodeaStudioCode-darwin-x64.tar.gz" >> release-notes.md
+            echo "- macOS (Apple Silicon): CodeaStudioCode-darwin-arm64.tar.gz" >> release-notes.md
+            echo "" >> release-notes.md
+            echo "---" >> release-notes.md
+            echo "" >> release-notes.md
+            echo "Built with CircleCI" >> release-notes.md
       - run:
           name: Create GitHub Release
           command: |
