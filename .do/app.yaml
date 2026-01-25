@@ -5,8 +5,8 @@ services:
   - name: web
     build_command: |
       npm install --include=dev --ignore-scripts
-      (cd build && NPM_CONFIG_IGNORE_SCRIPTS=false npm install)
-      npm run compile-web
+      NPM_CONFIG_IGNORE_SCRIPTS=false node build/npm/postinstall.ts
+      NODE_PATH=./build/node_modules npm run compile-web
     run_command: node scripts/code-web.js --host 0.0.0.0 --port ${PORT:-8080}
 
     environment_slug: node-js
