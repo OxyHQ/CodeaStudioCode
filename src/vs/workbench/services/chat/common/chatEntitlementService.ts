@@ -649,18 +649,25 @@ export class ChatEntitlementRequests extends Disposable {
 		}
 
 		let entitlement: ChatEntitlement;
-		if (entitlementsData.access_type_sku === 'free_limited_copilot') {
+		// Support both GitHub Copilot-style and Alia-style entitlement data
+		const plan = entitlementsData.copilot_plan || entitlementsData.alia_plan || entitlementsData.plan;
+		const sku = entitlementsData.access_type_sku || entitlementsData.sku;
+
+		if (sku === 'free_limited_copilot' || sku === 'alia_free') {
 			entitlement = ChatEntitlement.Free;
 		} else if (entitlementsData.can_signup_for_limited) {
 			entitlement = ChatEntitlement.Available;
-		} else if (entitlementsData.copilot_plan === 'individual') {
+		} else if (plan === 'individual' || plan === 'pro' || plan === 'alia_pro') {
 			entitlement = ChatEntitlement.Pro;
-		} else if (entitlementsData.copilot_plan === 'individual_pro') {
+		} else if (plan === 'individual_pro' || plan === 'pro_plus' || plan === 'alia_pro_plus') {
 			entitlement = ChatEntitlement.ProPlus;
-		} else if (entitlementsData.copilot_plan === 'business') {
+		} else if (plan === 'business' || plan === 'alia_business') {
 			entitlement = ChatEntitlement.Business;
-		} else if (entitlementsData.copilot_plan === 'enterprise') {
+		} else if (plan === 'enterprise' || plan === 'alia_enterprise') {
 			entitlement = ChatEntitlement.Enterprise;
+		} else if (entitlementsData.has_access || entitlementsData.active) {
+			// Alia-style: if user has access, default to Pro
+			entitlement = ChatEntitlement.Pro;
 		} else {
 			entitlement = ChatEntitlement.Unavailable;
 		}

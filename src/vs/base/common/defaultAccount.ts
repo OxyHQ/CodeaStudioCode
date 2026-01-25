@@ -24,12 +24,12 @@ export interface ILegacyQuotaSnapshotData {
 }
 
 export interface IEntitlementsData extends ILegacyQuotaSnapshotData {
-	readonly access_type_sku: string;
-	readonly assigned_date: string;
-	readonly can_signup_for_limited: boolean;
-	readonly copilot_plan: string;
-	readonly organization_login_list: string[];
-	readonly analytics_tracking_id: string;
+	readonly access_type_sku?: string;
+	readonly assigned_date?: string;
+	readonly can_signup_for_limited?: boolean;
+	readonly copilot_plan?: string;
+	readonly organization_login_list?: string[];
+	readonly analytics_tracking_id?: string;
 	readonly limited_user_reset_date?: string; 	// for Copilot Free
 	readonly quota_reset_date?: string; 		// for all other Copilot SKUs
 	readonly quota_reset_date_utc?: string; 	// for all other Copilot SKUs (includes time)
@@ -38,6 +38,12 @@ export interface IEntitlementsData extends ILegacyQuotaSnapshotData {
 		completions?: IQuotaSnapshotData;
 		premium_interactions?: IQuotaSnapshotData;
 	};
+	// Alia-specific entitlement fields
+	readonly alia_plan?: string;				// Alia plan type (pro, pro_plus, business, enterprise)
+	readonly plan?: string;						// Generic plan field
+	readonly sku?: string;						// Generic SKU field
+	readonly has_access?: boolean;				// Whether user has active access
+	readonly active?: boolean;					// Whether subscription is active
 }
 
 export interface IPolicyData {
