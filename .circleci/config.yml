@@ -29,7 +29,7 @@ executors:
   windows-builder:
     machine:
       image: windows-server-2022-gui:current
-    resource_class: windows.large
+    resource_class: large
     shell: bash.exe
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
@@ -56,9 +56,13 @@ commands:
       - run:
           name: Install Linux dependencies
           command: |
-            sudo apt update
-            sudo apt install -y build-essential pkg-config libx11-dev libx11-xcb-dev \
+            export DEBIAN_FRONTEND=noninteractive
+            sudo -E apt update
+            sudo -E apt install -y -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
+              build-essential pkg-config libx11-dev libx11-xcb-dev \
               libxkbfile-dev libnotify-bin libkrb5-dev libsecret-1-dev
+          environment:
+            DEBIAN_FRONTEND: noninteractive
 
   npm-install:
     steps:
@@ -260,18 +264,11 @@ workflows:
               ignore: /.*/
 
   # Workflow para releases (se dispara con tags)
+  # Windows ARM64 tiene la primera prioridad
   release:
     jobs:
-      - build-linux:
-          name: build-linux-x64
-          arch: x64
-          filters:
-            branches:
-              ignore: /.*/
-            tags:
-              only: /^v\d+\.\d+\.\d+$/
-      - build-linux:
-          name: build-linux-arm64
+      - build-windows:
+          name: build-windows-arm64
           arch: arm64
           filters:
             branches:
@@ -286,8 +283,16 @@ workflows:
               ignore: /.*/
             tags:
               only: /^v\d+\.\d+\.\d+$/
-      - build-windows:
-          name: build-windows-arm64
+      - build-linux:
+          name: build-linux-x64
+          arch: x64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-linux:
+          name: build-linux-arm64
           arch: arm64
           filters:
             branches:
@@ -312,10 +317,10 @@ workflows:
               only: /^v\d+\.\d+\.\d+$/
       - create-github-release:
           requires:
+            - build-windows-arm64
+            - build-windows-x64
             - build-linux-x64
             - build-linux-arm64
-            - build-windows-x64
-            - build-windows-arm64
             - build-macos-x64
             - build-macos-arm64
           filters:
