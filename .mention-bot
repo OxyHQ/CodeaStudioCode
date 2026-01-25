@@ -1,6 +1,8 @@
 {
   "maxReviewers": 2,
-  "requiredOrgs": ["Microsoft"],
+  "requiredOrgs": [
+    "Oxy"
+  ],
   "skipAlreadyAssignedPR": true,
   "skipAlreadyMentionedPR": true,
   "skipCollaboratorPR": true
