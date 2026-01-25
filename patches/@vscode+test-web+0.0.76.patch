@@ -1,0 +1,10 @@
+--- node_modules/@vscode/test-web/out/server/app.js.backup	2026-01-25 04:43:27.719890041 +0100
++++ node_modules/@vscode/test-web/out/server/app.js	2026-01-25 04:43:37.127857499 +0100
+@@ -17,6 +17,7 @@
+ const extensions_1 = require("./extensions");
+ async function createApp(config) {
+     const app = new Koa();
++    app.proxy = true; // Trust X-Forwarded-* headers from reverse proxy (e.g., DigitalOcean App Platform)
+     app.use(morgan('dev', { skip: (req, res) => !config.printServerLog && (res.statusCode >= 200 && res.statusCode < 300) }));
+     // CORS
+     app.use(cors({

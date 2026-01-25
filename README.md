@@ -74,6 +74,8 @@ The deployment configuration is defined in [`.do/app.yaml`](.do/app.yaml) with t
 - **Instance Size**: Basic (XS) - 512 MB RAM, 1 vCPU
 - **HTTP Port**: 8080
 
+> **HTTPS Configuration**: The deployment includes a patch for `@vscode/test-web` that enables `app.proxy = true` on the Koa web server. This allows the server to trust `X-Forwarded-Proto` headers from DigitalOcean's reverse proxy, ensuring proper HTTPS handling and preventing mixed content errors. The patch is automatically applied during `npm install` via [patch-package](https://www.npmjs.com/package/patch-package).
+
 **Environment Variables:**
 - `NODE_ENV=production` - Production environment configuration
 - `VSCODE_SKIP_ELECTRON_HEADERS=true` - Skips Electron header installation for web-only deployment
