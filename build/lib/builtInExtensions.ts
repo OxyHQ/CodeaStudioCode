@@ -18,7 +18,7 @@ import { Stream } from 'stream';
 export interface IExtensionDefinition {
 	name: string;
 	version: string;
-	sha256: string;
+	sha256?: string; // Optional - if not provided, checksum verification is skipped
 	repo: string;
 	platforms?: string[];
 	vsix?: string;
