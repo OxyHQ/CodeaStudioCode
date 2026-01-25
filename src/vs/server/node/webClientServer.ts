@@ -403,13 +403,45 @@ export class WebClientServer {
 			values['WORKBENCH_DEV_CSS_MODULES'] = JSON.stringify(cssModules);
 		}
 
-		if (useTestResolver) {
+		// Load built-in extensions for development mode
+		if (!this._environmentService.isBuilt) {
 			const bundledExtensions: { extensionPath: string; packageJSON: IExtensionManifest }[] = [];
-			for (const extensionPath of ['vscode-test-resolver', 'github-authentication']) {
-				const packageJSON = JSON.parse((await promises.readFile(FileAccess.asFileUri(`${builtinExtensionsPath}/${extensionPath}/package.json`).fsPath)).toString());
-				bundledExtensions.push({ extensionPath, packageJSON });
+
+			// Load built-in extensions from .build/builtInExtensions (downloaded by build system)
+			const builtInExtensionsDir = join(APP_ROOT, '.build', 'builtInExtensions');
+			try {
+				const extensionDirs = await promises.readdir(builtInExtensionsDir);
+				for (const extensionPath of extensionDirs) {
+					try {
+						const packageJSONPath = join(builtInExtensionsDir, extensionPath, 'package.json');
+						const packageJSON = JSON.parse((await promises.readFile(packageJSONPath)).toString());
+						// Only include extensions that have a browser entry point for web mode
+						if (packageJSON.browser || packageJSON.main) {
+							bundledExtensions.push({ extensionPath, packageJSON });
+						}
+					} catch (err) {
+						// Skip extensions that don't have a valid package.json
+					}
+				}
+			} catch (err) {
+				// .build/builtInExtensions doesn't exist yet
 			}
-			values['WORKBENCH_BUILTIN_EXTENSIONS'] = asJSON(bundledExtensions);
+
+			// Also load test resolver extensions if using test resolver
+			if (useTestResolver) {
+				for (const extensionPath of ['vscode-test-resolver', 'github-authentication']) {
+					try {
+						const packageJSON = JSON.parse((await promises.readFile(FileAccess.asFileUri(`${builtinExtensionsPath}/${extensionPath}/package.json`).fsPath)).toString());
+						bundledExtensions.push({ extensionPath, packageJSON });
+					} catch (err) {
+						// Skip if not found
+					}
+				}
+			}
+
+			if (bundledExtensions.length > 0) {
+				values['WORKBENCH_BUILTIN_EXTENSIONS'] = asJSON(bundledExtensions);
+			}
 		}
 
 		let data;
