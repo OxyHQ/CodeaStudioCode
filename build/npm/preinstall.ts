@@ -100,7 +100,10 @@ function hasSupportedVisualStudioVersion() {
 
 function installHeaders() {
 	const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-	child_process.execSync(`${npm} ${process.env.npm_command || 'ci'}`, {
+	const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+	const subCmd = process.env.npm_command || 'ci';
+	const includeDev = process.platform !== 'win32' ? ' --include=dev' : ''; // en DO es linux
+	child_process.execSync(`${npmCmd} ${subCmd}${includeDev}`, {
 		env: process.env,
 		cwd: path.join(import.meta.dirname, 'gyp'),
 		stdio: 'inherit'

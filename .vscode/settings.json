@@ -126,7 +126,7 @@
 	// --- Git ---
 	"git.ignoreLimitWarning": true,
 	"git.branchProtection": [
-		"main",
+		// "main", // Comentado para permitir commits directos en main
 		"main-*",
 		"distro",
 		"release/*"
