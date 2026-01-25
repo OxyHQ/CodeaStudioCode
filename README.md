@@ -1,12 +1,12 @@
 # Codea Studio Code
 
-Codea Studio Code is a powerful code editor based on Visual Studio Code, enhanced with Alia AI integration for intelligent coding assistance.
+Codea Studio Code is a powerful code editor based on the open-source Visual Studio Code project, enhanced with Alia AI integration for intelligent coding assistance.
 
 ## Features
 
 - **Alia AI Integration** - Built-in AI assistant powered by Alia for code completion, chat, and intelligent suggestions
 - **Modern UI** - Refined interface with Codea Studio Dark and Light themes featuring golden accent colors
-- **Full VS Code Compatibility** - Supports all VS Code extensions from the marketplace
+- **Full Extension Compatibility** - Supports all extensions from the Visual Studio Code marketplace
 - **Cross-Platform** - Available for Windows, macOS, and Linux
 
 ## Download
@@ -38,7 +38,7 @@ npm run compile
 npm run watch
 ```
 
-For detailed build instructions, see the [VS Code wiki](https://github.com/microsoft/vscode/wiki/How-to-Contribute).
+For detailed build instructions, see the [upstream Visual Studio Code wiki](https://github.com/microsoft/vscode/wiki/How-to-Contribute).
 
 ## Deployment
 
@@ -111,7 +111,7 @@ The next deployment will automatically download and bundle the updated extension
 
 ## Development Container
 
-This repository includes a Dev Container configuration for VS Code Dev Containers and GitHub Codespaces.
+This repository includes a Dev Container configuration for Codea Studio Code Dev Containers and GitHub Codespaces.
 
 - For **Dev Containers**, use the command: `Dev Containers: Clone Repository in Container Volume...`
 - For **Codespaces**, use the command: `Codespaces: Create New Codespace`
@@ -120,7 +120,7 @@ The container should have at least **4 Cores and 6 GB of RAM** (8 GB recommended
 
 ## Extensions
 
-Codea Studio Code includes built-in extensions for many languages and features. Additional extensions can be installed from the VS Code Marketplace.
+Codea Studio Code includes built-in extensions for many languages and features. Additional extensions can be installed from the Visual Studio Code Marketplace.
 
 ### Bundled Extensions
 
@@ -155,4 +155,4 @@ Licensed under the [MIT](LICENSE.txt) license.
 
 ## Acknowledgments
 
-Codea Studio Code is built on top of [Visual Studio Code](https://code.visualstudio.com/) by Microsoft. We thank the VS Code team and community for their excellent work.
+Codea Studio Code is built on top of [Visual Studio Code](https://code.visualstudio.com/) by Microsoft. We thank the Visual Studio Code team and community for their excellent work.

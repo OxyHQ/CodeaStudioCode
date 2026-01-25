@@ -67,9 +67,9 @@ If you prefer not to use the app.yaml file:
    - **Environment Variables**:
      - `NODE_ENV=production`
 
-## Alternative: Using code-server (VS Code Server)
+## Alternative: Using code-server (Codea Studio Code Server)
 
-For a more production-ready deployment using the actual VS Code server:
+For a more production-ready deployment using the Codea Studio Code server:
 
 Update the run command in `.do/app.yaml`:
 
@@ -141,4 +141,4 @@ For production use, consider:
 ## Additional Resources
 
 - [DigitalOcean App Platform Docs](https://docs.digitalocean.com/products/app-platform/)
-- [VS Code Server Documentation](https://code.visualstudio.com/docs/remote/vscode-server)
+- [Visual Studio Code Server Documentation](https://code.visualstudio.com/docs/remote/vscode-server) (upstream documentation)
