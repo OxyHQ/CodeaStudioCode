@@ -45,7 +45,7 @@
 		{
 			"name": "Oxy.alia-codea",
 			"version": "1.0.0",
-			"sha256": "6071938a15a87df08500f97e343ad30e709a1a73613fa918c4679437e3cf70cd",
+			"sha256": "ab12dff842d57c82d96d4c2825175aab7079f24b8c76a242364bfdb0e35cf61c",
 			"repo": "https://github.com/OxyHQ/codea-ai-extension",
 			"source": "github",
 			"metadata": {
