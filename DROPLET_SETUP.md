@@ -44,8 +44,11 @@ apt install -y \
   p7zip-full
 
 # Instalar herramientas para cross-compilation de Windows
+dpkg --add-architecture i386
+apt update
 apt install -y \
   mingw-w64 \
+  wine \
   wine64 \
   wine32
 
