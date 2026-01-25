@@ -4,9 +4,7 @@ region: nyc
 services:
   - name: web
     build_command: |
-      npm install --include=dev --ignore-scripts
-      NPM_CONFIG_IGNORE_SCRIPTS=false node build/npm/postinstall.ts
-      cp -r build/node_modules/* node_modules/
+      npm install --include=dev
       npm run compile-web
     run_command: node scripts/code-web.js --host 0.0.0.0 --port ${PORT:-8080}
 
@@ -21,8 +19,6 @@ services:
         value: production
       - key: PORT
         value: "8080"
-      - key: NPM_CONFIG_IGNORE_SCRIPTS
-        value: "true"
 
     routes:
       - path: /
