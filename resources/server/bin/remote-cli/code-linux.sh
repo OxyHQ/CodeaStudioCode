@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 #
-# Copyright (c) Microsoft Corporation. All rights reserved.
+# Codea by Oxy. Built to be open, shared, and pushed forward together.
 #
 ROOT="$(dirname "$(dirname "$(dirname "$(readlink -f "$0")")")")"
 

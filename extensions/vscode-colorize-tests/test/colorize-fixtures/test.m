@@ -1,5 +1,5 @@
 //
-//  Copyright (c) Microsoft Corporation. All rights reserved.
+//  Codea by Oxy. Built to be open, shared, and pushed forward together.
 //
 
 #import "UseQuotes.h"

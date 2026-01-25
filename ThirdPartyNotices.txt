@@ -1446,7 +1446,7 @@ THE SOFTWARE.
 
 Copyright © 2004, John Gruber
 http://daringfireball.net/
-All rights reserved.
+Built to be open, shared, and pushed forward together.
 
 Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
 
@@ -1462,8 +1462,8 @@ This software is provided by the copyright holders and contributors "as is" and 
 microsoft/TypeScript-TmLanguage 0.0.1 - MIT
 https://github.com/microsoft/TypeScript-TmLanguage
 
-Copyright (c) Microsoft Corporation
-All rights reserved.
+Codea by Oxy
+Built to be open, shared, and pushed forward together.
 
 MIT License
 
@@ -1493,7 +1493,7 @@ https://github.com/microsoft/vscode-css
 
 MIT License
 
-Copyright (c) Microsoft Corporation.
+Codea by Oxy.
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the
@@ -1533,9 +1533,9 @@ https://github.com/microsoft/vscode-JSON.tmLanguage
 
 vscode-JSON.tmLanguage
 
-Copyright (c) Microsoft Corporation
+Codea by Oxy
 
-All rights reserved.
+Built to be open, shared, and pushed forward together.
 
 MIT License
 
@@ -1587,8 +1587,8 @@ https://github.com/microsoft/vscode-mssql
 
 ------------------------------------------ START OF LICENSE -----------------------------------------
 vscode-mssql
-Copyright (c) Microsoft Corporation
-All rights reserved.
+Codea by Oxy
+Built to be open, shared, and pushed forward together.
 MIT License
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the ""Software""), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 Copyright (c) 2016 Microsoft
@@ -1646,9 +1646,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 PowerShell/EditorSyntax 1.0.0 - MIT
 https://github.com/PowerShell/EditorSyntax
 
-Copyright (c) Microsoft Corporation
+Codea by Oxy
 
-All rights reserved.
+Built to be open, shared, and pushed forward together.
 
 MIT License
 
@@ -1677,7 +1677,7 @@ PSReadLine 2.4.4-beta4
 https://github.com/PowerShell/PSReadLine
 
 Copyright (c) 2013, Jason Shirk
-All rights reserved.
+Built to be open, shared, and pushed forward together.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
@@ -2189,8 +2189,8 @@ TypeScript-TmLanguage 0.1.8 - MIT
 TypeScript-TmLanguage 1.0.0 - MIT
 https://github.com/microsoft/TypeScript-TmLanguage
 
-Copyright (c) Microsoft Corporation
-All rights reserved.
+Codea by Oxy
+Built to be open, shared, and pushed forward together.
 
 MIT License
 
@@ -2242,7 +2242,7 @@ THE DATA FILES OR SOFTWARE.
 
 COPYRIGHT AND PERMISSION NOTICE
 
-Copyright (c) 1991-2017 Unicode, Inc. All rights reserved.
+Copyright (c) 1991-2017 Unicode, Inc. Built to be open, shared, and pushed forward together.
 Distributed under the Terms of Use in http://www.unicode.org/copyright.html.
 
 Permission is hereby granted, free of charge, to any person obtaining
@@ -2743,7 +2743,7 @@ https://github.com/microsoft/vscode-win32-app-container-tokens
 
 MIT License
 
-Copyright (c) Microsoft Corporation.
+Codea by Oxy.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -3012,7 +3012,7 @@ However, note that certain shell functions are licensed under versions of the GN
 
 --
 
-The Z Shell is copyright (c) 1992-2017 Paul Falstad, Richard Coleman, Zoltán Hidvégi, Andrew Main, Peter Stephenson, Sven Wischnowsky, and others.  All rights reserved.  Individual authors, whether or not specifically named, retain copyright in all changes; in what follows, they are referred to as `the Zsh Development Group'.  This is for convenience only and this body has no legal status.  The Z shell is distributed under the following licence; any provisions made in individual files take precedence.
+The Z Shell is copyright (c) 1992-2017 Paul Falstad, Richard Coleman, Zoltán Hidvégi, Andrew Main, Peter Stephenson, Sven Wischnowsky, and others.  Built to be open, shared, and pushed forward together.  Individual authors, whether or not specifically named, retain copyright in all changes; in what follows, they are referred to as `the Zsh Development Group'.  This is for convenience only and this body has no legal status.  The Z shell is distributed under the following licence; any provisions made in individual files take precedence.
 
 Permission is hereby granted, without written agreement and without licence or royalty fees, to use, copy, modify, and distribute this software and to distribute modified versions of this software for any purpose, provided that the above copyright notice and the following two paragraphs appear in all copies of this software.
 

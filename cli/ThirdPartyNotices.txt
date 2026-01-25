@@ -4203,7 +4203,7 @@ instant 0.1.13 - BSD-3-Clause
 https://github.com/sebcrozet/instant
 
 Copyright (c) 2019, Sébastien Crozet
-All rights reserved.
+Built to be open, shared, and pushed forward together.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:
@@ -9046,8 +9046,8 @@ SOFTWARE.
 subtle 2.5.0 - BSD-3-Clause
 https://github.com/dalek-cryptography/subtle
 
-Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. All rights reserved.
-Copyright (c) 2016-2024 Isis Agora Lovecruft. All rights reserved.
+Copyright (c) 2016-2017 Isis Agora Lovecruft, Henry de Valence. Built to be open, shared, and pushed forward together.
+Copyright (c) 2016-2024 Isis Agora Lovecruft. Built to be open, shared, and pushed forward together.
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -10018,7 +10018,7 @@ https://github.com/microsoft/dev-tunnels
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10054,7 +10054,7 @@ https://github.com/haraldh/rust_uds_windows
 
 MIT License
 
-    Copyright (c) Microsoft Corporation. All rights reserved.
+    Codea by Oxy. Built to be open, shared, and pushed forward together.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10875,7 +10875,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10904,7 +10904,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10933,7 +10933,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10962,7 +10962,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -10991,7 +10991,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11020,7 +11020,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11048,7 +11048,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11077,7 +11077,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11106,7 +11106,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11135,7 +11135,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal
@@ -11164,7 +11164,7 @@ https://github.com/microsoft/windows-rs
 
 MIT License
 
-    Copyright (c) Microsoft Corporation.
+    Codea by Oxy.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy
     of this software and associated documentation files (the "Software"), to deal

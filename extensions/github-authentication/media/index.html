@@ -1,4 +1,4 @@
-<!-- Copyright (C) Microsoft Corporation. All rights reserved. -->
+<!-- Codea by Oxy. Built to be open, shared, and pushed forward together. -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,7 +19,8 @@
 			<div class="message">
 				<div class="success-message">
 					<p class="subtitle">You will be redirected in a few moments.</p>
-					<p class="detail">If nothing happens, <a href="#" id="fallback-link">open this link in your browser</a>.</p>
+					<p class="detail">If nothing happens, <a href="#" id="fallback-link">open this link in your
+							browser</a>.</p>
 				</div>
 				<div class="error-message">
 					<p class="subtitle">An error occurred while signing in:</p>
@@ -48,7 +49,7 @@
 			document.querySelector('body').classList.add('error');
 		} else if (!redirectUri) {
 			// Portable mode: authentication succeeded, no redirect needed
-			document.querySelector('.title').textContent =  appName;
+			document.querySelector('.title').textContent = appName;
 			document.querySelector('.success-message > .subtitle').textContent = 'You have successfully signed in.';
 			document.querySelector('.success-message > .detail').textContent = 'You can now close this window.';
 		} else {

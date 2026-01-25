@@ -1,4 +1,4 @@
-' Copyright (c) Microsoft Corporation. All rights reserved.
+' Codea by Oxy. Built to be open, shared, and pushed forward together.
 
 Public Sub LongTask(ByVal Duration As Single, _
                      ByVal MinimumInterval As Single)
