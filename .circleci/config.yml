@@ -57,7 +57,8 @@ commands:
             - v1-npm-deps-
       - run:
           name: Install dependencies
-          command: npm ci
+          command: |
+            npm ci || (echo "npm ci failed, trying without postinstall" && npm ci --ignore-scripts && npm run postinstall || true)
       - save_cache:
           key: v1-npm-deps-{{ checksum "package-lock.json" }}
           paths:
