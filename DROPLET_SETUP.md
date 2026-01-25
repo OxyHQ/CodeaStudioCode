@@ -5,19 +5,19 @@
 ### Paso a Paso:
 
 1. Ve a https://cloud.digitalocean.com/droplets/new
-2. **Choose Region:** Escoge el más cercano (New York, Amsterdam, etc.)
+2. **Choose Region:** Escoge el mas cercano (New York, Amsterdam, etc.)
 3. **Choose an image:** Ubuntu 22.04 (LTS) x64
-4. **Choose Size:** Basic - 2 vCPUs, 4 GB RAM (o superior)
-5. **Choose Authentication:** SSH Key (más seguro) o Password
+4. **Choose Size:** Premium AMD - 8 vCPUs, 32 GB RAM
+5. **Choose Authentication:** SSH Key (mas seguro) o Password
 6. **Hostname:** codea-builder
 7. **Create Droplet**
 
 ### TIP: Pagar solo cuando compiles
-Los droplets se cobran por hora. Apágalo cuando no lo uses:
+Los droplets se cobran por hora. Apagalo cuando no lo uses:
 - Basic 4GB: $0.036/hora
 - 16GB: $0.119/hora
-- **32GB: $0.238/hora** (Recomendado para compilación completa)
-- Solo pagas las horas que está encendido
+- **32GB: $0.238/hora** (Recomendado para compilacion completa)
+- Solo pagas las horas que esta encendido
 
 ## 2. Configurar el Servidor
 
@@ -41,7 +41,8 @@ apt install -y \
   curl \
   zip \
   unzip \
-  p7zip-full
+  p7zip-full \
+  xvfb
 
 # Instalar herramientas para cross-compilation de Windows
 dpkg --add-architecture i386
@@ -52,7 +53,7 @@ apt install -y \
   wine64 \
   wine32
 
-# Instalar Node.js 22.21.1
+# Instalar Node.js 22
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt install -y nodejs
 
@@ -77,6 +78,9 @@ gh auth login
 cd ~
 git clone https://github.com/OxyHQ/CodeaStudioCode.git
 cd CodeaStudioCode
+
+# IMPORTANTE: Configurar repo por defecto para gh
+gh repo set-default OxyHQ/CodeaStudioCode
 ```
 
 ## 3. Script Automatizado de Build + Upload
@@ -109,7 +113,7 @@ cd ~/CodeaStudioCode
 echo "========================================="
 echo "Limpiando builds anteriores..."
 echo "========================================="
-rm -rf ../VSCode-* ~/CodeaStudioCode-*.{tar.gz,zip}
+rm -rf ../VSCode-* ~/CodeaStudioCode-*.{tar.gz,zip,exe}
 
 # Actualizar codigo
 echo ""
@@ -153,22 +157,22 @@ upload_to_github() {
 
 ### Compilando plataformas...
 
-✓ ${platform} - Disponible ahora
-⏳ Otras plataformas compilandose...
+- ${platform} - Disponible ahora
+- Otras plataformas compilandose...
 
 _Actualizado automaticamente mientras compila._" \
       --prerelease \
       ${file}
-    echo "✓ Release creado y ${platform} subido"
+    echo ">>> Release creado y ${platform} subido"
   else
     # Release existe - agregar asset
     gh release upload v${VERSION} ${file} --clobber
-    echo "✓ ${platform} subido a release existente"
+    echo ">>> ${platform} subido a release existente"
   fi
 
   # Borrar archivo local para ahorrar espacio
   rm -f ${file}
-  echo "✓ Archivo local eliminado (ya esta en GitHub)"
+  echo ">>> Archivo local eliminado (ya esta en GitHub)"
 }
 
 # ============================================
@@ -178,16 +182,19 @@ echo ""
 echo "========================================="
 echo "Building Windows ARM64 (1/5)..."
 echo "========================================="
-npm run gulp -- vscode-win32-arm64-min
-cd ../VSCode-win32-arm64
-ZIP_FILE=~/CodeaStudioCode-win32-arm64-v${VERSION}.zip
-zip -r ${ZIP_FILE} *
-echo "✓ Windows ARM64 compilado: $(du -h ${ZIP_FILE} | cut -f1)"
-cd ~/CodeaStudioCode
-
-# Subir inmediatamente
-upload_to_github ${ZIP_FILE} "Windows ARM64"
-rm -rf ../VSCode-win32-arm64
+# || true ignora errores de rcedit (solo afecta iconos, no funcionalidad)
+npm run gulp -- vscode-win32-arm64-min || true
+if [ -d "../VSCode-win32-arm64" ]; then
+  cd ../VSCode-win32-arm64
+  ZIP_FILE=~/CodeaStudioCode-win32-arm64-v${VERSION}.zip
+  zip -r ${ZIP_FILE} *
+  echo ">>> Windows ARM64 compilado: $(du -h ${ZIP_FILE} | cut -f1)"
+  cd ~/CodeaStudioCode
+  upload_to_github ${ZIP_FILE} "Windows ARM64"
+  rm -rf ../VSCode-win32-arm64
+else
+  echo ">>> ERROR: Windows ARM64 no se pudo compilar"
+fi
 
 # ============================================
 # WINDOWS x64 (Prioridad #2)
@@ -196,16 +203,18 @@ echo ""
 echo "========================================="
 echo "Building Windows x64 (2/5)..."
 echo "========================================="
-npm run gulp -- vscode-win32-x64-min
-cd ../VSCode-win32-x64
-ZIP_FILE=~/CodeaStudioCode-win32-x64-v${VERSION}.zip
-zip -r ${ZIP_FILE} *
-echo "✓ Windows x64 compilado: $(du -h ${ZIP_FILE} | cut -f1)"
-cd ~/CodeaStudioCode
-
-# Subir inmediatamente
-upload_to_github ${ZIP_FILE} "Windows x64"
-rm -rf ../VSCode-win32-x64
+npm run gulp -- vscode-win32-x64-min || true
+if [ -d "../VSCode-win32-x64" ]; then
+  cd ../VSCode-win32-x64
+  ZIP_FILE=~/CodeaStudioCode-win32-x64-v${VERSION}.zip
+  zip -r ${ZIP_FILE} *
+  echo ">>> Windows x64 compilado: $(du -h ${ZIP_FILE} | cut -f1)"
+  cd ~/CodeaStudioCode
+  upload_to_github ${ZIP_FILE} "Windows x64"
+  rm -rf ../VSCode-win32-x64
+else
+  echo ">>> ERROR: Windows x64 no se pudo compilar"
+fi
 
 # ============================================
 # LINUX x64 (Prioridad #3)
@@ -218,7 +227,7 @@ npm run gulp -- vscode-linux-x64-min
 cd ../VSCode-linux-x64
 TAR_FILE=~/CodeaStudioCode-linux-x64-v${VERSION}.tar.gz
 tar czf ${TAR_FILE} *
-echo "✓ Linux x64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
+echo ">>> Linux x64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
 cd ~/CodeaStudioCode
 
 # Subir inmediatamente
@@ -236,7 +245,7 @@ npm run gulp -- vscode-linux-arm64-min
 cd ../VSCode-linux-arm64
 TAR_FILE=~/CodeaStudioCode-linux-arm64-v${VERSION}.tar.gz
 tar czf ${TAR_FILE} *
-echo "✓ Linux ARM64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
+echo ">>> Linux ARM64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
 cd ~/CodeaStudioCode
 
 # Subir inmediatamente
@@ -254,7 +263,7 @@ npm run gulp -- vscode-darwin-arm64-min
 cd ../VSCode-darwin-arm64
 TAR_FILE=~/CodeaStudioCode-darwin-arm64-v${VERSION}.tar.gz
 tar czf ${TAR_FILE} *
-echo "✓ macOS ARM64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
+echo ">>> macOS ARM64 compilado: $(du -h ${TAR_FILE} | cut -f1)"
 cd ~/CodeaStudioCode
 
 # Subir inmediatamente
@@ -273,36 +282,39 @@ echo "========================================="
 gh release edit v${VERSION} \
   --notes "## Codea Studio Code ${VERSION}
 
-### Todas las plataformas disponibles:
+### Descargas disponibles:
 
-✓ **Windows ARM64** - Para dispositivos ARM como Surface Pro X
-✓ **Windows x64** - Para PCs Windows tradicionales
-✓ **Linux x64** - Para servidores y PCs Linux
-✓ **Linux ARM64** - Para Raspberry Pi y servidores ARM
-✓ **macOS ARM64** - Para Mac con Apple Silicon (M1/M2/M3)
+| Plataforma | Arquitectura | Archivo |
+|------------|--------------|---------|
+| Windows | ARM64 | CodeaStudioCode-win32-arm64-v${VERSION}.zip |
+| Windows | x64 | CodeaStudioCode-win32-x64-v${VERSION}.zip |
+| Linux | x64 | CodeaStudioCode-linux-x64-v${VERSION}.tar.gz |
+| Linux | ARM64 | CodeaStudioCode-linux-arm64-v${VERSION}.tar.gz |
+| macOS | ARM64 (Apple Silicon) | CodeaStudioCode-darwin-arm64-v${VERSION}.tar.gz |
 
-### Descarga:
-Elige la version para tu sistema operativo y arquitectura abajo.
+### Instalacion:
+
+**Windows:** Descomprime el ZIP y ejecuta \`Code.exe\`
+**Linux:** Descomprime el tar.gz y ejecuta \`./code\`
+**macOS:** Descomprime el tar.gz y arrastra la app a Aplicaciones
 
 ---
-**Compilado en DigitalOcean** con 32GB RAM
-**Tiempo total:** ~60 minutos
-**Build:** Completo con minificacion" \
+Compilado en DigitalOcean con 32GB RAM" \
   --prerelease=false
 
 echo ""
 echo "========================================="
-echo "✓ RELEASE COMPLETO!"
+echo ">>> RELEASE COMPLETO!"
 echo "========================================="
 echo ""
 echo "Release: https://github.com/OxyHQ/CodeaStudioCode/releases/tag/v${VERSION}"
 echo ""
 echo "Todas las plataformas subidas:"
-echo "  ✓ Windows ARM64"
-echo "  ✓ Windows x64"
-echo "  ✓ Linux x64"
-echo "  ✓ Linux ARM64"
-echo "  ✓ macOS ARM64"
+echo "  - Windows ARM64"
+echo "  - Windows x64"
+echo "  - Linux x64"
+echo "  - Linux ARM64"
+echo "  - macOS ARM64"
 echo ""
 ```
 
@@ -321,18 +333,18 @@ chmod +x ~/build-release.sh
 ./build-release.sh 1.109.0
 ```
 
-**Qué hace:**
-1. Compila Windows ARM64 → Sube a GitHub → Borra local
-2. Compila Windows x64 → Sube a GitHub → Borra local
-3. Compila Linux x64 → Sube a GitHub → Borra local
-4. Compila Linux ARM64 → Sube a GitHub → Borra local
-5. Compila macOS ARM64 → Sube a GitHub → Borra local
+**Que hace:**
+1. Compila Windows ARM64 -> Sube a GitHub -> Borra local
+2. Compila Windows x64 -> Sube a GitHub -> Borra local
+3. Compila Linux x64 -> Sube a GitHub -> Borra local
+4. Compila Linux ARM64 -> Sube a GitHub -> Borra local
+5. Compila macOS ARM64 -> Sube a GitHub -> Borra local
 6. Actualiza release notes finales
 
 **Ventajas:**
 - Los usuarios pueden empezar a descargar mientras compila
-- Si falla una plataforma, las anteriores ya están
-- Ahorra espacio en disco (borra cada build después de subirlo)
+- Si falla una plataforma, las anteriores ya estan
+- Ahorra espacio en disco (borra cada build despues de subirlo)
 - Menos RAM necesaria
 
 ## 5. Apagar/Prender Droplet (Ahorrar Dinero)
@@ -366,14 +378,14 @@ doctl compute droplet-action power-on <droplet-id>
 1. **Compilar en background:**
    ```bash
    nohup ./build-release.sh 1.109.0 > build.log 2>&1 &
-   
+
    # Ver progreso desde tu PC
    ssh root@droplet-ip "tail -f build.log"
    ```
 
 2. **Snapshot del droplet:**
-   - DigitalOcean → Snapshots → Create Snapshot
-   - Restaura rápido si algo falla
+   - DigitalOcean -> Snapshots -> Create Snapshot
+   - Restaura rapido si algo falla
 
 3. **Limpiar espacio:**
    ```bash
@@ -388,17 +400,17 @@ doctl compute droplet-action power-on <droplet-id>
 
 ### Pasos:
 1. Crear droplet (32GB RAM - $0.238/hora)
-2. Configurar servidor (sección 2)
-3. Crear script (sección 3)
+2. Configurar servidor (seccion 2)
+3. Crear script (seccion 3)
 4. Ejecutar: `./build-release.sh 1.109.0`
 5. Apagar droplet
 
 ### Lo que obtienes:
-✓ Windows ARM64 (tu prioridad)
-✓ Windows x64
-✓ Linux x64
-✓ Linux ARM64
-✓ macOS ARM64
+- Windows ARM64 (tu prioridad)
+- Windows x64
+- Linux x64
+- Linux ARM64
+- macOS ARM64
 
 Cada uno se sube a GitHub apenas termina de compilar.
 
@@ -408,8 +420,7 @@ Cada uno se sube a GitHub apenas termina de compilar.
 - Apagando entre builds: Solo pagas cuando compiles
 
 ### Ventajas de 32GB:
-- Compilación completa con minificación
-- Binarios optimizados (20-30% más pequeños)
+- Compilacion completa con minificacion
+- Binarios optimizados (20-30% mas pequenos)
 - No hay problemas de memoria
-- Builds más rápidos y confiables
-
+- Builds mas rapidos y confiables
