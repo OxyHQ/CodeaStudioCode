@@ -1,0 +1,331 @@
+version: 2.1
+
+# Orbs para simplificar la configuracion
+orbs:
+  node: circleci/node@5.1.0
+
+# Parametros para reutilizar
+parameters:
+  vscode-quality:
+    type: string
+    default: "oss"
+
+# Executors (entornos de ejecucion)
+executors:
+  linux-builder:
+    machine:
+      image: ubuntu-2204:2023.10.1
+    resource_class: large
+    environment:
+      VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+
+  macos-builder:
+    macos:
+      xcode: 15.1.0
+    resource_class: macos.m1.medium.gen1
+    environment:
+      VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+
+  windows-builder:
+    machine:
+      image: windows-server-2022-gui:current
+    resource_class: windows.large
+    shell: bash.exe
+    environment:
+      VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+
+# Comandos reutilizables
+commands:
+  setup-node:
+    steps:
+      - run:
+          name: Install Node.js 20
+          command: |
+            if [ "$(uname)" == "Darwin" ] || [ "$(uname)" == "Linux" ]; then
+              curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+              export NVM_DIR="$HOME/.nvm"
+              [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+              nvm install 20
+              nvm use 20
+            else
+              choco install nodejs --version=20.9.0 -y
+            fi
+
+  install-linux-deps:
+    steps:
+      - run:
+          name: Install Linux dependencies
+          command: |
+            sudo apt update
+            sudo apt install -y build-essential pkg-config libx11-dev libx11-xcb-dev \
+              libxkbfile-dev libnotify-bin libkrb5-dev libsecret-1-dev
+
+  npm-install:
+    steps:
+      - restore_cache:
+          keys:
+            - v1-npm-deps-{{ checksum "package-lock.json" }}
+            - v1-npm-deps-
+      - run:
+          name: Install dependencies
+          command: npm ci
+      - save_cache:
+          key: v1-npm-deps-{{ checksum "package-lock.json" }}
+          paths:
+            - node_modules
+
+  build-vscode:
+    parameters:
+      platform:
+        type: string
+      arch:
+        type: string
+    steps:
+      - run:
+          name: Compile
+          command: npm run compile-build
+      - run:
+          name: Compile extensions
+          command: npm run compile-extensions-build
+      - run:
+          name: Minify VSCode
+          command: npm run minify-vscode
+      - run:
+          name: Package << parameters.platform >>-<< parameters.arch >>
+          command: npm run gulp -- vscode-<< parameters.platform >>-<< parameters.arch >>-min
+
+# Jobs
+jobs:
+  build-linux:
+    executor: linux-builder
+    parameters:
+      arch:
+        type: string
+    steps:
+      - checkout
+      - setup-node
+      - install-linux-deps
+      - npm-install
+      - build-vscode:
+          platform: linux
+          arch: << parameters.arch >>
+      - run:
+          name: Create archive
+          command: |
+            cd ../VSCode-linux-<< parameters.arch >>
+            tar czf ../CodeaStudioCode-linux-<< parameters.arch >>.tar.gz *
+      - store_artifacts:
+          path: ../CodeaStudioCode-linux-<< parameters.arch >>.tar.gz
+          destination: binaries/
+      - persist_to_workspace:
+          root: ../
+          paths:
+            - CodeaStudioCode-linux-<< parameters.arch >>.tar.gz
+
+  build-windows:
+    executor: windows-builder
+    parameters:
+      arch:
+        type: string
+    steps:
+      - checkout
+      - setup-node
+      - npm-install
+      - build-vscode:
+          platform: win32
+          arch: << parameters.arch >>
+      - run:
+          name: Create archive
+          command: |
+            cd ../VSCode-win32-<< parameters.arch >>
+            7z a -tzip ../CodeaStudioCode-win32-<< parameters.arch >>.zip *
+      - store_artifacts:
+          path: ../CodeaStudioCode-win32-<< parameters.arch >>.zip
+          destination: binaries/
+      - persist_to_workspace:
+          root: ../
+          paths:
+            - CodeaStudioCode-win32-<< parameters.arch >>.zip
+
+  build-macos:
+    executor: macos-builder
+    parameters:
+      arch:
+        type: string
+    steps:
+      - checkout
+      - setup-node
+      - npm-install
+      - build-vscode:
+          platform: darwin
+          arch: << parameters.arch >>
+      - run:
+          name: Create DMG
+          command: |
+            cd ../VSCode-darwin-<< parameters.arch >>
+            hdiutil create -volname "Codea Studio Code" \
+              -srcfolder "Codea Studio Code.app" \
+              -ov -format UDZO ../CodeaStudioCode-darwin-<< parameters.arch >>.dmg || true
+      - run:
+          name: Create archive
+          command: |
+            cd ../VSCode-darwin-<< parameters.arch >>
+            tar czf ../CodeaStudioCode-darwin-<< parameters.arch >>.tar.gz *
+      - store_artifacts:
+          path: ../CodeaStudioCode-darwin-<< parameters.arch >>.tar.gz
+          destination: binaries/
+      - when:
+          condition:
+            matches:
+              pattern: ".*"
+              value: ../CodeaStudioCode-darwin-<< parameters.arch >>.dmg
+          steps:
+            - store_artifacts:
+                path: ../CodeaStudioCode-darwin-<< parameters.arch >>.dmg
+                destination: binaries/
+      - persist_to_workspace:
+          root: ../
+          paths:
+            - CodeaStudioCode-darwin-<< parameters.arch >>.*
+
+  create-github-release:
+    docker:
+      - image: cimg/base:stable
+    steps:
+      - checkout
+      - attach_workspace:
+          at: /tmp/artifacts
+      - run:
+          name: Install GitHub CLI
+          command: |
+            curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+            sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null
+            sudo apt update
+            sudo apt install gh -y
+      - run:
+          name: Generate changelog
+          command: |
+            # Extraer version del tag
+            VERSION=${CIRCLE_TAG#v}
+
+            # Obtener tag anterior
+            PREV_TAG=$(git describe --tags --abbrev=0 ${CIRCLE_TAG}^ 2>/dev/null || echo "")
+
+            if [ -z "$PREV_TAG" ]; then
+              CHANGELOG=$(git log --pretty=format:"- %s (%h)" --no-merges)
+            else
+              CHANGELOG=$(git log ${PREV_TAG}..${CIRCLE_TAG} --pretty=format:"- %s (%h)" --no-merges)
+            fi
+
+            # Crear archivo de release notes
+            cat > release-notes.md << EOF
+            ## Codea Studio Code ${VERSION}
+
+            ### Changes
+
+            ${CHANGELOG}
+
+            ### Downloads
+
+            - Windows (x64): CodeaStudioCode-win32-x64.zip
+            - Windows (ARM64): CodeaStudioCode-win32-arm64.zip
+            - Linux (x64): CodeaStudioCode-linux-x64.tar.gz
+            - Linux (ARM64): CodeaStudioCode-linux-arm64.tar.gz
+            - macOS (Intel): CodeaStudioCode-darwin-x64.tar.gz
+            - macOS (Apple Silicon): CodeaStudioCode-darwin-arm64.tar.gz
+
+            ---
+
+            Built with CircleCI
+            EOF
+      - run:
+          name: Create GitHub Release
+          command: |
+            gh release create ${CIRCLE_TAG} \
+              --title "Codea Studio Code ${CIRCLE_TAG#v}" \
+              --notes-file release-notes.md \
+              /tmp/artifacts/CodeaStudioCode-*
+          environment:
+            GH_TOKEN: ${GITHUB_TOKEN}
+
+# Workflows
+workflows:
+  version: 2
+
+  # Workflow para pull requests y commits normales
+  build-and-test:
+    jobs:
+      - build-linux:
+          name: build-linux-x64
+          arch: x64
+          filters:
+            branches:
+              only: /.*/
+            tags:
+              ignore: /.*/
+
+  # Workflow para releases (se dispara con tags)
+  release:
+    jobs:
+      - build-linux:
+          name: build-linux-x64
+          arch: x64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-linux:
+          name: build-linux-arm64
+          arch: arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-windows:
+          name: build-windows-x64
+          arch: x64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-windows:
+          name: build-windows-arm64
+          arch: arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-macos:
+          name: build-macos-x64
+          arch: x64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - build-macos:
+          name: build-macos-arm64
+          arch: arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
+      - create-github-release:
+          requires:
+            - build-linux-x64
+            - build-linux-arm64
+            - build-windows-x64
+            - build-windows-arm64
+            - build-macos-x64
+            - build-macos-arm64
+          filters:
+            branches:
+              ignore: /.*/
+            tags:
+              only: /^v\d+\.\d+\.\d+$/
