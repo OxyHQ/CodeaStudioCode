@@ -270,6 +270,15 @@ class DefaultAccountProvider extends Disposable implements IDefaultAccountProvid
 			this.updateDefaultAccount();
 		}));
 
+		this._register(this.authenticationService.onDidChangeDeclaredProviders(() => {
+			const defaultAccountProvider = this.getDefaultAccountAuthenticationProvider();
+			const declaredProvider = this.authenticationService.declaredProviders.find(provider => provider.id === defaultAccountProvider.id);
+			if (declaredProvider) {
+				this.logService.debug('[DefaultAccount] Default account provider declared, updating default account');
+				this.updateDefaultAccount();
+			}
+		}));
+
 		this._register(this.authenticationService.onDidRegisterAuthenticationProvider(e => {
 			const defaultAccountProvider = this.getDefaultAccountAuthenticationProvider();
 			if (e.id !== defaultAccountProvider.id) {
