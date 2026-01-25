@@ -15,24 +15,27 @@ executors:
   linux-builder:
     machine:
       image: ubuntu-2204:2023.10.1
-    resource_class: large
+    resource_class: xlarge
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+      NODE_OPTIONS: "--max-old-space-size=8192"
 
   macos-builder:
     macos:
       xcode: 15.1.0
-    resource_class: macos.m1.medium.gen1
+    resource_class: macos.m1.large.gen1
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+      NODE_OPTIONS: "--max-old-space-size=8192"
 
   windows-builder:
     machine:
       image: windows-server-2022-gui:current
-    resource_class: large
+    resource_class: xlarge
     shell: bash.exe
     environment:
       VSCODE_QUALITY: << pipeline.parameters.vscode-quality >>
+      NODE_OPTIONS: "--max-old-space-size=8192"
 
 # Comandos reutilizables
 commands:
@@ -59,6 +62,7 @@ commands:
           name: Install dependencies
           command: |
             npm ci || (echo "npm ci failed, trying without postinstall" && npm ci --ignore-scripts && npm run postinstall || true)
+          no_output_timeout: 20m
       - save_cache:
           key: v1-npm-deps-{{ checksum "package-lock.json" }}
           paths:
@@ -74,15 +78,19 @@ commands:
       - run:
           name: Compile
           command: npm run compile-build
+          no_output_timeout: 30m
       - run:
           name: Compile extensions
           command: npm run compile-extensions-build
+          no_output_timeout: 20m
       - run:
           name: Minify VSCode
           command: npm run minify-vscode
+          no_output_timeout: 20m
       - run:
           name: Package << parameters.platform >>-<< parameters.arch >>
           command: npm run gulp -- vscode-<< parameters.platform >>-<< parameters.arch >>-min
+          no_output_timeout: 20m
 
 # Jobs
 jobs:
