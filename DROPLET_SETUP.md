@@ -16,6 +16,7 @@
 Los droplets se cobran por hora. Apágalo cuando no lo uses:
 - Basic 4GB: $0.036/hora
 - 16GB: $0.119/hora
+- **32GB: $0.238/hora** (Recomendado para compilación completa)
 - Solo pagas las horas que está encendido
 
 ## 2. Configurar el Servidor
@@ -96,8 +97,8 @@ if [ -z "$VERSION" ]; then
   exit 1
 fi
 
-# Configurar NODE con 14GB de RAM (tienes 16GB, dejar 2GB para sistema)
-export NODE_OPTIONS="--max-old-space-size=14336"
+# Configurar NODE con 30GB de RAM (tienes 32GB, dejar 2GB para sistema)
+export NODE_OPTIONS="--max-old-space-size=30720"
 
 cd ~/CodeaStudioCode
 
@@ -281,7 +282,7 @@ gh release edit v${VERSION} \
 Elige la version para tu sistema operativo y arquitectura abajo.
 
 ---
-**Compilado en DigitalOcean** con 16GB RAM
+**Compilado en DigitalOcean** con 32GB RAM
 **Tiempo total:** ~60 minutos
 **Build:** Completo con minificacion" \
   --prerelease=false
@@ -380,10 +381,10 @@ doctl compute droplet-action power-on <droplet-id>
 
 ---
 
-## Resumen - Tu Setup de 16GB RAM
+## Resumen - Tu Setup de 32GB RAM
 
 ### Pasos:
-1. Crear droplet (ya tienes 16GB ✓)
+1. Crear droplet (32GB RAM - $0.238/hora)
 2. Configurar servidor (sección 2)
 3. Crear script (sección 3)
 4. Ejecutar: `./build-release.sh 1.109.0`
@@ -398,8 +399,14 @@ doctl compute droplet-action power-on <droplet-id>
 
 Cada uno se sube a GitHub apenas termina de compilar.
 
-### Costos:
-- Build completo: ~60 minutos = $0.12
-- 10 releases/mes: $1.20/mes
+### Costos con 32GB:
+- Build completo: ~60 minutos = **$0.24**
+- 10 releases/mes: **$2.40/mes**
 - Apagando entre builds: Solo pagas cuando compiles
+
+### Ventajas de 32GB:
+- Compilación completa con minificación
+- Binarios optimizados (20-30% más pequeños)
+- No hay problemas de memoria
+- Builds más rápidos y confiables
 
