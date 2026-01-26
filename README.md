@@ -69,7 +69,7 @@ The application will be available at `https://your-app-name.ondigitalocean.app` 
 The deployment configuration is defined in [`.do/app.yaml`](.do/app.yaml) with the following specifications:
 
 **Build Settings:**
-- **Build Command**: `npm install --include=dev && npm run compile-web`
+- **Build Command**: `npm install --include=dev && npm run gulp compile-client compile-web`
 - **Run Command**: `node scripts/code-web.js --host 0.0.0.0 --port ${PORT}`
 - **Instance Size**: Basic (XS) - 512 MB RAM, 1 vCPU
 - **HTTP Port**: 8080

@@ -185,35 +185,42 @@ for (const dir of dirs) {
 child_process.execSync('git config pull.rebase merges');
 child_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');
 
-// Patch @vscode/test-web to trust proxy headers (for DigitalOcean App Platform, etc.)
+// Patch @vscode/test-web for production deployment
 patchVscodeTestWeb();
 
 function patchVscodeTestWeb() {
-	const appJsPath = path.join(root, 'node_modules', '@vscode', 'test-web', 'out', 'server', 'app.js');
+	const testWebPath = path.join(root, 'node_modules', '@vscode', 'test-web');
 
-	if (!fs.existsSync(appJsPath)) {
-		log('.', '@vscode/test-web not found, skipping proxy patch');
+	if (!fs.existsSync(testWebPath)) {
+		log('.', '@vscode/test-web not found, skipping patches');
 		return;
 	}
 
-	let content = fs.readFileSync(appJsPath, 'utf8');
-
-	// Check if already patched
-	if (content.includes('app.proxy = true')) {
-		log('.', '@vscode/test-web already patched for proxy support');
-		return;
+	// Patch 1: Trust proxy headers (for DigitalOcean, nginx, etc.)
+	const appJsPath = path.join(testWebPath, 'out', 'server', 'app.js');
+	if (fs.existsSync(appJsPath)) {
+		let content = fs.readFileSync(appJsPath, 'utf8');
+		if (!content.includes('app.proxy = true')) {
+			const searchStr = 'const app = new Koa();';
+			const replaceStr = 'const app = new Koa();\n    app.proxy = true; // Trust X-Forwarded-* headers from reverse proxy';
+			if (content.includes(searchStr)) {
+				content = content.replace(searchStr, replaceStr);
+				fs.writeFileSync(appJsPath, content, 'utf8');
+				log('.', 'Patched @vscode/test-web: proxy trust enabled');
+			}
+		}
 	}
 
-	// Patch: Add app.proxy = true after "const app = new Koa();"
-	const searchStr = 'const app = new Koa();';
-	const replaceStr = 'const app = new Koa();\n    app.proxy = true; // Trust X-Forwarded-* headers from reverse proxy (DigitalOcean, nginx, etc.)';
-
-	if (!content.includes(searchStr)) {
-		log('.', 'Could not find Koa initialization in @vscode/test-web, skipping patch');
-		return;
+	// Patch 2: Remove hardcoded CSS link from HTML template (not needed in dev/sources mode)
+	// In dev mode, CSS is loaded dynamically via import maps
+	const htmlPath = path.join(testWebPath, 'views', 'workbench-esm.html');
+	if (fs.existsSync(htmlPath)) {
+		let html = fs.readFileSync(htmlPath, 'utf8');
+		const cssLinkPattern = /<link[^>]*workbench\.web\.main\.css[^>]*\/>/;
+		if (cssLinkPattern.test(html)) {
+			html = html.replace(cssLinkPattern, '<!-- CSS loaded dynamically in dev mode -->');
+			fs.writeFileSync(htmlPath, html, 'utf8');
+			log('.', 'Patched @vscode/test-web: removed static CSS link for dev mode');
+		}
 	}
-
-	content = content.replace(searchStr, replaceStr);
-	fs.writeFileSync(appJsPath, content, 'utf8');
-	log('.', 'Patched @vscode/test-web to trust proxy headers (X-Forwarded-Proto)');
 }
