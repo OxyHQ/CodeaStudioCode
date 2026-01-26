@@ -456,6 +456,8 @@ export class WebClientServer {
 		const webWorkerExtensionHostIframeScriptSHA = 'sha256-2Q+j4hfT09+1+imS46J2YlkCtHWQt0/BE79PXjJ0ZJ8=';
 
 		const cspDirectives = [
+			// Only upgrade insecure requests when behind HTTPS proxy (not for local http:// development)
+			...(protocol === 'https' ? ['upgrade-insecure-requests;'] : []),
 			'default-src \'self\';',
 			'img-src \'self\' https: data: blob:;',
 			'media-src \'self\';',
