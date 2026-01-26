@@ -74,7 +74,7 @@ The deployment configuration is defined in [`.do/app.yaml`](.do/app.yaml) with t
 - **Instance Size**: Basic (XS) - 512 MB RAM, 1 vCPU
 - **HTTP Port**: 8080
 
-> **HTTPS Configuration**: The server automatically detects when running behind an HTTPS reverse proxy (like DigitalOcean App Platform) by reading the `X-Forwarded-Proto` header. When HTTPS is detected, the Content Security Policy includes `upgrade-insecure-requests` to automatically upgrade any HTTP asset URLs to HTTPS, preventing mixed content errors.
+> **HTTPS Configuration**: The postinstall script automatically patches `@vscode/test-web` to trust `X-Forwarded-Proto` headers from reverse proxies. This ensures that when deployed behind DigitalOcean's load balancer (which terminates TLS), all asset URLs are correctly generated with `https://` instead of `http://`, preventing mixed content errors.
 
 **Environment Variables:**
 - `NODE_ENV=production` - Production environment configuration

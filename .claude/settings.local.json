@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nAdd proxy trust patch for @vscode/test-web in postinstall\n\nAutomatically patches @vscode/test-web to set app.proxy = true\nafter npm install. This makes Koa trust X-Forwarded-Proto headers\nfrom reverse proxies \\(DigitalOcean, nginx, etc.\\), ensuring HTTPS\nURLs are generated correctly when behind a proxy.\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git push:*)"
+    ]
+  }
+}
