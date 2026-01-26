@@ -184,3 +184,36 @@ for (const dir of dirs) {
 
 child_process.execSync('git config pull.rebase merges');
 child_process.execSync('git config blame.ignoreRevsFile .git-blame-ignore-revs');
+
+// Patch @vscode/test-web to trust proxy headers (for DigitalOcean App Platform, etc.)
+patchVscodeTestWeb();
+
+function patchVscodeTestWeb() {
+	const appJsPath = path.join(root, 'node_modules', '@vscode', 'test-web', 'out', 'server', 'app.js');
+
+	if (!fs.existsSync(appJsPath)) {
+		log('.', '@vscode/test-web not found, skipping proxy patch');
+		return;
+	}
+
+	let content = fs.readFileSync(appJsPath, 'utf8');
+
+	// Check if already patched
+	if (content.includes('app.proxy = true')) {
+		log('.', '@vscode/test-web already patched for proxy support');
+		return;
+	}
+
+	// Patch: Add app.proxy = true after "const app = new Koa();"
+	const searchStr = 'const app = new Koa();';
+	const replaceStr = 'const app = new Koa();\n    app.proxy = true; // Trust X-Forwarded-* headers from reverse proxy (DigitalOcean, nginx, etc.)';
+
+	if (!content.includes(searchStr)) {
+		log('.', 'Could not find Koa initialization in @vscode/test-web, skipping patch');
+		return;
+	}
+
+	content = content.replace(searchStr, replaceStr);
+	fs.writeFileSync(appJsPath, content, 'utf8');
+	log('.', 'Patched @vscode/test-web to trust proxy headers (X-Forwarded-Proto)');
+}
